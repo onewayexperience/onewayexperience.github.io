@@ -63,29 +63,38 @@
     <section id="bookingPage" class="page" hidden>
       <button class="back-link" id="backToDetail">← <span data-i18n="backTrip">ÎNAPOI LA CĂLĂTORIE</span></button>
       <h1 data-i18n="bookingTitle">Solicită rezervarea</h1>
+
       <form id="bookingForm" class="booking-form">
         <label for="fullName" data-i18n="fullName">Nume și prenume</label>
         <input id="fullName" name="fullName" autocomplete="name" required>
+
         <label for="phone" data-i18n="phone">Telefon / WhatsApp</label>
         <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+373 ..." required>
+
         <label for="people" data-i18n="people">Număr de persoane</label>
         <select id="people" name="people">
-          <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+          <option selected>1</option>
+          <option>2</option><option>3</option><option>4</option>
+          <option>5</option><option>6</option>
         </select>
+
         <label for="citizenship" data-i18n="citizenship">Cetățenie / pașaport</label>
         <select id="citizenship" name="citizenship">
           <option value="md">Republica Moldova</option>
           <option value="ro">România</option>
           <option value="other" data-i18n="otherCitizenship">Altă cetățenie</option>
         </select>
+
         <label for="message" data-i18n="message">Mesaj pentru organizator</label>
         <textarea id="message" name="message" rows="4"></textarea>
+
         <fieldset class="payment-methods">
           <legend data-i18n="paymentMethod">Metoda de plată</legend>
           <label class="radio-line"><input type="radio" name="payment" value="Cash"> <span data-i18n="cash">Cash</span></label>
           <label class="radio-line"><input type="radio" name="payment" value="Bank transfer"> <span data-i18n="bank">Transfer bancar</span></label>
           <label class="radio-line"><input type="radio" name="payment" value="MIA" checked> MIA</label>
         </fieldset>
+
         <div class="payment-summary">
           <p class="eyebrow" data-i18n="paymentSummary">REZUMATUL PLĂȚII</p>
           <div class="summary-row"><span data-i18n="totalPerPerson">Preț total / persoană</span><strong id="bookingTotal">300 €</strong></div>
@@ -93,6 +102,7 @@
           <div class="summary-row"><span data-i18n="balanceDue">Rest de plată</span><strong id="bookingBalance">200 €</strong></div>
           <p class="small-note" data-i18n="depositNote">Avansul se achită după confirmarea rezervării. Organizatorul va transmite instrucțiunile de plată.</p>
         </div>
+
         <button class="pill-button primary full" type="submit" data-i18n="sendRequest">TRIMITE SOLICITAREA ↗</button>
         <div id="bookingFeedback" class="form-feedback" role="status" hidden></div>
       </form>
@@ -139,8 +149,10 @@
       <p id="adminFeedback" class="small-note" role="status"></p>
     </section>
   </main>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script src="app.js"></script>
+  <script src="app.js"></script>
+  <script src="booking-people.js"></script>
 </body>
 </html>
