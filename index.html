@@ -121,21 +121,28 @@
     </footer>
 
     <section id="adminPanel" class="admin-panel" hidden>
-      <h2 data-i18n="adminTitle">Administrare demonstrativă</h2>
-      <p class="small-note" data-i18n="adminDemo">Aceste modificări sunt locale, doar pentru această demonstrație.</p>
-      <label for="adminConfirmed" data-i18n="confirmed">Participanți confirmați</label>
-      <input id="adminConfirmed" type="number" min="0" value="18">
-      <label for="adminCapacity" data-i18n="capacity">Capacitate grup</label>
-      <input id="adminCapacity" type="number" min="1" value="24">
-      <label for="adminPrice" data-i18n="price">Preț (€)</label>
-      <input id="adminPrice" type="number" min="0" value="300">
-      <label for="adminAdvance" data-i18n="advance">Avans (€)</label>
-      <input id="adminAdvance" type="number" min="0" value="100">
-      <button id="saveAdmin" class="pill-button primary full" data-i18n="save">SALVEAZĂ ÎN DEMO</button>
+      <h2>Administrare Oneway Experience</h2>
+      <div id="adminLogin" class="admin-login">
+        <p class="small-note">Autentificare administrator</p>
+        <label for="adminEmail">Email</label><input id="adminEmail" type="email" value="cotovicivalentin@gmail.com" autocomplete="username">
+        <label for="adminPassword">Parolă</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Parola contului Supabase">
+        <button id="adminLoginButton" class="pill-button primary full" type="button">INTRĂ ÎN ADMINISTRARE</button>
+      </div>
+      <div id="adminEditor" hidden>
+        <label for="adminConfirmed">Participanți confirmați</label><input id="adminConfirmed" type="number" min="0" value="18">
+        <label for="adminCapacity">Capacitate grup</label><input id="adminCapacity" type="number" min="1" value="24">
+        <label for="adminPrice">Preț (€)</label><input id="adminPrice" type="number" min="0" value="300">
+        <label for="adminAdvance">Avans (€)</label><input id="adminAdvance" type="number" min="0" value="100">
+        <button id="saveAdmin" class="pill-button primary full" type="button">SALVEAZĂ MODIFICĂRILE</button>
+      </div>
+      <button id="adminLogout" class="pill-button outline full" type="button" hidden>IEȘIRE DIN CONT</button>
       <p id="adminFeedback" class="small-note" role="status"></p>
     </section>
   </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script src="app.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
+       
+   
