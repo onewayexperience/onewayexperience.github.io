@@ -1,0 +1,3 @@
+from IPython.display import display, Image
+
+display(Image(filename="/mnt/data/oneway-cat-paw-preview.gif"))
