@@ -58,7 +58,7 @@
   paw.id = "oneway-cat-paw";
 
   const image = document.createElement("img");
-  image.src = "cat-paw-wave.gif";
+ image.src = "cat-paw-transparent.webp";
   image.alt = "";
 
   paw.appendChild(image);
