@@ -193,7 +193,13 @@ function addAccommodationStyles(){
 }
 
 function accommodationSection(x){
- const images=[x.detailImage||x.image,...x.gallery].filter(Boolean);
+ const images=[
+  "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85",
+  "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85",
+  "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85",
+  "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=85",
+  "https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=900&q=85"
+ ];
  const isBucovina=x.id==="bucovina";
  const facts=isBucovina?[
   {icon:"⌂",label:lang==="RO"?"Tip cazare":lang==="EN"?"Accommodation type":"Тип проживания",value:lang==="RO"?"Vilă":lang==="EN"?"Villa":"Вилла"},
@@ -207,14 +213,14 @@ function accommodationSection(x){
   {icon:"♨",label:lang==="RO"?"Mic dejun":lang==="EN"?"Breakfast":"Завтрак",value:t().pending}
  ];
  const title=isBucovina?"Vila Bucovina":lang==="RO"?"Cazare — "+x.name[lang]:lang==="EN"?"Accommodation — "+x.name[lang]:"Проживание — "+x.name[lang];
- const disclaimer=lang==="RO"?"Fotografiile și detaliile sunt ilustrative. Informațiile finale despre cazare vor fi confirmate de organizator.":lang==="EN"?"Photos and details are illustrative. Final accommodation information will be confirmed by the organizer.":"Фотографии и сведения приведены для примера. Окончательная информация о проживании будет подтверждена организатором.";
+ const disclaimer=lang==="RO"?"Fotografiile sunt ilustrative. Unitatea de cazare și detaliile finale vor fi confirmate de organizator.":lang==="EN"?"Photos are illustrative. The accommodation and final details will be confirmed by the organizer.":"Фотографии приведены для примера. Место проживания и окончательные детали подтвердит организатор.";
  return `
  <section class="detail-section accommodation-section">
   <h2>${t().accom}</h2>
   <h3 class="accommodation-name">${title}</h3>
   <img class="accommodation-main-photo" src="${images[0]}" alt="${title}" loading="lazy">
   <div class="accommodation-gallery">${images.slice(1).map((src,i)=>`<img src="${src}" alt="${title} — ${i+1}" loading="lazy">`).join("")}</div>
-  <div class="accommodation-gallery-count"><span>${lang==="RO"?"GALERIE FOTO":lang==="EN"?"PHOTO GALLERY":"ФОТОГАЛЕРЕЯ"}</span><span>01 / ${String(images.length).padStart(2,"0")}</span></div>
+  <div class="accommodation-gallery-count"><span>${lang==="RO"?"GALERIE FOTO":lang==="EN"?"PHOTO GALLERY":"ФОТОГАЛЕРЕЯ"}</span><span>01 / 05</span></div>
   <hr class="accommodation-divider">
   <h3 class="accommodation-details-title">${lang==="RO"?"Detalii despre cazare":lang==="EN"?"Accommodation details":"Информация о проживании"}</h3>
   <div class="accommodation-facts">${facts.map(f=>`<div><div class="accommodation-fact-label"><span class="accommodation-fact-icon">${f.icon}</span>${f.label}</div><div class="accommodation-fact-value">${f.value}</div></div>`).join("")}</div>
@@ -252,12 +258,12 @@ function renderDetail(){
   <div class="gallery">${x.gallery.map((src,i)=>`<img src="${src}" alt="${x.name[lang]} — ${i+1}" loading="lazy">`).join("")}</div>
  </section>
 
+ ${accommodationSection(x)}
+
  <section class="detail-section">
   <h2>${t().schedule}</h2>
   ${t().day.map((name,i)=>`<details class="accordion"><summary>ZIUA ${i+1} — ${name}</summary><div class="accordion-content">${t().detailPending}</div></details>`).join("")}
  </section>
-
- ${accommodationSection(x)}
 
  <section class="info-card"><h3>${t().included}</h3><p>${t().includedInfo}</p></section>
  <section class="info-card"><h3>${t().excluded}</h3><p>${t().excludedInfo}</p></section>
