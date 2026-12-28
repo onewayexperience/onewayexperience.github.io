@@ -45,7 +45,74 @@ $("#backToTrips").addEventListener("click",()=>showPage("home"));
 $("#backToDetail").addEventListener("click",()=>showPage("detail"));
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>{const p=b.dataset.page;if(p==="about"||p==="contact")renderStaticPage(p);showPage(p)}));
 document.querySelectorAll("[data-scroll-trips]").forEach(b=>b.addEventListener("click",()=>{showPage("home");setTimeout(()=>$("#tripsAnchor").scrollIntoView({behavior:"smooth"}),100)}));
-$("#bookingForm").addEventListener("submit",e=>{e.preventDefault();$("#bookingFeedback").textContent=t().requestDemo;$("#bookingFeedback").hidden=false;});
+
+emailjs.init({
+  publicKey: "r2KMPkNg5nTUn94VP"
+});
+
+$("#bookingForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const form = e.currentTarget;
+  const button = form.querySelector('button[type="submit"]');
+  const feedback = $("#bookingFeedback");
+  const data = new FormData(form);
+  const trip = getTrip();
+  const people = Number(data.get("people"));
+  const citizenshipNames = {
+    md: "Republica Moldova",
+    ro: "România",
+    other: "Altă cetățenie"
+  };
+
+  const templateParams = {
+    trip: trip.name[lang],
+    date: trip.date,
+    name: data.get("fullName"),
+    phone: data.get("phone"),
+    people: people,
+    citizenship: citizenshipNames[data.get("citizenship")],
+    payment: data.get("payment"),
+    total: money(trip.price * people),
+    deposit: money(trip.advance * people),
+    message: data.get("message") || "Fără mesaj"
+  };
+
+  button.disabled = true;
+  button.textContent = "SE TRIMITE...";
+
+  try {
+    await emailjs.send(
+      "service_55c838n",
+      "94e6ry7",
+      templateParams
+    );
+
+    feedback.textContent =
+      lang === "RO" ? "Solicitarea a fost trimisă cu succes! Te vom contacta pentru confirmare." :
+      lang === "EN" ? "Your request was sent successfully! We will contact you to confirm." :
+      "Запрос успешно отправлен! Мы свяжемся с вами для подтверждения.";
+
+    feedback.hidden = false;
+    form.reset();
+    updateBookingSummary();
+
+  } catch (error) {
+    console.error("EmailJS error:", error);
+
+    feedback.textContent =
+      lang === "RO" ? "Nu am putut trimite solicitarea. Te rugăm să încerci din nou." :
+      lang === "EN" ? "We couldn't send your request. Please try again." :
+      "Не удалось отправить запрос. Попробуйте ещё раз.";
+
+    feedback.hidden = false;
+
+  } finally {
+    button.disabled = false;
+    button.textContent = t().sendRequest;
+  }
+});
+
 $("#adminToggle").addEventListener("click",()=>{$("#adminPanel").hidden=!$("#adminPanel").hidden;});
 $("#saveAdmin").addEventListener("click",()=>{adminData.confirmed=Math.max(0,Number($("#adminConfirmed").value)||0);adminData.capacity=Math.max(1,Number($("#adminCapacity").value)||1);adminData.price=Math.max(0,Number($("#adminPrice").value)||0);adminData.advance=Math.max(0,Number($("#adminAdvance").value)||0);$("#adminFeedback").textContent=t().adminSaved;if(!$("#detailPage").hidden)renderDetail();});
 buildMonthOptions();setLanguage("RO");renderCards();renderStaticPage("about");renderStaticPage("contact");
