@@ -27,7 +27,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 h1{font-size:clamp(34px,8vw,52px);line-height:1.12;letter-spacing:-1.1px;margin:0 0 20px;font-weight:650}
 h2{font-size:clamp(25px,6vw,34px);line-height:1.2;letter-spacing:-.5px;margin:0}
 .lead{font-size:clamp(18px,4.7vw,25px);line-height:1.45;color:var(--muted);margin:0 0 22px}
-.select-control,input:not([type=radio]),textarea{width:100%;min-height:54px;border:1px solid var(--line);border-radius:16px;background:var(--field);color:var(--fg);padding:13px 16px;outline:none}
+.select-control, input:not([type=radio]),textarea{width:100%;min-height:54px;border:1px solid var(--line);border-radius:16px;background:var(--field);color:var(--fg);padding:13px 16px;outline:none}
 select{color:var(--fg)}
 select option{background:var(--bg);color:var(--fg)}
 input:focus,select:focus,textarea:focus{border-color:var(--muted);box-shadow:0 0 0 2px color-mix(in srgb,var(--muted) 22%,transparent)}
@@ -109,3 +109,30 @@ input:focus,select:focus,textarea:focus{border-color:var(--muted);box-shadow:0 0
 #adminEditor{display:grid;gap:10px}
 #adminEditor[hidden]{display:none!important}
 #adminLogout{margin-top:8px}
+
+
+/* ONEWAY — editorial trip detail layout */
+.trip-detail-editorial{background:#080808;border-radius:30px 30px 0 0;overflow:hidden;margin:0 -1px 30px;padding:26px 24px 34px;color:#f7f7f7}
+.detail-brandline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 24px;font-size:clamp(13px,3.3vw,20px);font-weight:700;letter-spacing:.015em}
+.detail-brandline span:last-child{font-weight:400;color:#929292;text-align:right}
+.detail-cover-wrap{position:relative;overflow:hidden;border-radius:22px;aspect-ratio:1.48/1;background:#151515}
+.detail-cover{display:block;width:100%;height:100%;object-fit:cover}
+.detail-cover-tag{position:absolute;left:18px;bottom:16px;padding:10px 18px;border-radius:999px;background:#344653;color:#fff;font-size:clamp(13px,3.6vw,20px);font-weight:600}
+.detail-heading-block{padding:26px 0 34px;border-bottom:1px solid #3e3e3e}
+.trip-detail-editorial .detail-title{font-size:clamp(38px,8vw,58px);font-weight:500;letter-spacing:-1.5px;line-height:1.08;margin:0 0 20px;color:#f7f7f7}
+.trip-detail-editorial .detail-description{font-size:clamp(17px,4.2vw,23px);line-height:1.45;color:#aaa;margin:0}
+.detail-booking-panel{padding-top:34px}
+.detail-facts-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:22px;row-gap:28px}
+.detail-fact{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0}
+.detail-fact>span{font-size:clamp(12px,3.1vw,17px);letter-spacing:.025em;color:#929292}
+.detail-fact strong{font-size:clamp(19px,4.7vw,27px);line-height:1.25;font-weight:650;color:#f7f7f7;overflow-wrap:anywhere}
+.detail-price-fact strong{font-size:clamp(27px,6vw,36px)}
+.detail-availability-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:32px 0 20px;color:#aaa;font-size:clamp(13px,3.5vw,18px)}
+.detail-availability{flex:0 0 auto;padding:6px 13px;border-radius:999px;font-size:14px}
+.detail-availability.is-available{background:#092819;color:#31c56b}
+.detail-availability.is-full{background:#34201d;color:#f18a4b}
+.trip-detail-editorial .detail-reserve-button{min-height:58px;border:2px solid #777;border-radius:999px;background:transparent;color:#fff;font-size:clamp(17px,4.2vw,23px);font-weight:500}
+.detail-group-section{border-top:1px solid var(--line);padding-top:28px}
+#tripDetail>.detail-section,#tripDetail>.info-card,#tripDetail>.detail-reserve-button{margin-left:0;margin-right:0}
+@media(max-width:480px){.trip-detail-editorial{margin-left:-15px;margin-right:-15px;padding:22px 18px 30px;border-radius:25px 25px 0 0}.detail-brandline{margin-bottom:19px}.detail-cover-wrap{border-radius:17px;aspect-ratio:1.42/1}.detail-heading-block{padding:22px 0 28px}.detail-booking-panel{padding-top:27px}.detail-facts-grid{column-gap:14px;row-gap:24px}.detail-availability-row{margin:26px 0 17px}.trip-detail-editorial .detail-reserve-button{min-height:54px}}
+@media(min-width:650px){.trip-detail-editorial{padding:32px 32px 38px}.detail-cover-wrap{aspect-ratio:1.7/1}.detail-facts-grid{column-gap:36px;row-gap:30px}}
