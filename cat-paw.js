@@ -1,5 +1,4 @@
 
-
 (() => {
   if (document.getElementById("oneway-cat-paw")) return;
 
@@ -8,13 +7,14 @@
   style.textContent = `
     #oneway-cat-paw {
       position: fixed;
-      top: clamp(105px, 17vh, 165px);
-      right: 0;
+      top: 325px;
+      right: -12px;
       width: clamp(85px, 19vw, 125px);
       z-index: 9999;
       pointer-events: none;
       opacity: 0;
-      transform: translateX(105%);
+      transform: translate(110%, 20%) rotate(-25deg);
+      transform-origin: bottom right;
       animation: onewayCatGreeting 5s ease-in-out 2s 2;
       animation-fill-mode: both;
       will-change: transform, opacity;
@@ -29,22 +29,17 @@
     @keyframes onewayCatGreeting {
       0%, 18% {
         opacity: 0;
-        transform: translateX(105%);
+        transform: translate(110%, 20%) rotate(-25deg);
       }
 
-      30% {
+      30%, 62% {
         opacity: 1;
-        transform: translateX(0);
-      }
-
-      62% {
-        opacity: 1;
-        transform: translateX(0);
+        transform: translate(0, 0) rotate(-25deg);
       }
 
       78%, 100% {
         opacity: 0;
-        transform: translateX(105%);
+        transform: translate(110%, 20%) rotate(-25deg);
       }
     }
 
