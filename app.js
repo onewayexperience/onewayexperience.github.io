@@ -6,59 +6,129 @@ const trips = [
  {id:"dolomiti",month:9,name:{RO:"Dolomiți",EN:"Dolomites",RU:"Доломиты"},country:{RO:"ITALIA",EN:"ITALY",RU:"ИТАЛИЯ"},date:"09–13.10.2027",duration:{RO:"5 ZILE",EN:"5 DAYS",RU:"5 ДНЕЙ"},price:570,advance:190,desc:{RO:"Munți spectaculoși, trasee panoramice și sate alpine.",EN:"Spectacular mountains, panoramic trails and alpine villages.",RU:"Величественные горы, панорамные маршруты и альпийские деревни."},image:"https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1400&q=85",gallery:["https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85"]}
 ];
 
-const months={RO:["Ianuarie","Februarie","Martie","Aprilie","Mai","Iunie","Iulie","August","Septembrie","Octombrie","Noiembrie","Decembrie"],EN:["January","February","March","April","May","June","July","August","September","October","November","December"],RU:["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"]};
+const months={
+ RO:["Ianuarie","Februarie","Martie","Aprilie","Mai","Iunie","Iulie","August","Septembrie","Octombrie","Noiembrie","Decembrie"],
+ EN:["January","February","March","April","May","June","July","August","September","October","November","December"],
+ RU:["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"]
+};
 
 const dict={
 RO:{navHome:"ACASĂ",navTrips:"CĂLĂTORII",navAbout:"DESPRE",navContact:"CONTACT",future:"EXPERIENȚE VIITOARE",hero:"Găsește următoarea călătorie.",heroSub:"Alege luna sau explorează toate călătoriile disponibile.",monthLabel:"Selectează luna",allTrips:"Toate călătoriile",availableTrips:"Călătorii disponibile",reserve:"REZERVARE",advanceShort:"Avans",seeAll:"VEZI TOATE CĂLĂTORIILE ↗",empty:"Nu sunt călătorii disponibile în această lună.",aboutTitle:"Mai mult decât o călătorie.",aboutText:"Experiențe create pentru oameni care vor să descopere locuri, să cunoască oameni și să adune amintiri autentice.",readAbout:"DESPRE NOI ↗",bookingTitle:"Solicită rezervarea",backTrip:"ÎNAPOI LA CĂLĂTORIE",fullName:"Nume și prenume",phone:"Telefon / WhatsApp",people:"Număr de persoane",citizenship:"Cetățenie / pașaport",otherCitizenship:"Altă cetățenie",message:"Mesaj pentru organizator",paymentMethod:"Metoda de plată",cash:"Cash",bank:"Transfer bancar",paymentSummary:"REZUMATUL PLĂȚII",totalPerPerson:"Preț total / persoană",depositDue:"Avans de achitat",balanceDue:"Rest de plată",depositNote:"Avansul se achită după confirmarea rezervării. Organizatorul va transmite instrucțiunile de plată.",sendRequest:"TRIMITE SOLICITAREA ↗",demoNotice:"Machetă demonstrativă: rezervările și plățile nu sunt reale.",contactTitle:"Hai să planificăm următoarea experiență.",contactNote:"Datele oficiale de contact vor fi adăugate înainte de lansare. Sunt posibile și întâlniri în persoană.",admin:"ADMINISTRARE ↗",adminTitle:"Administrare demonstrativă",adminDemo:"Aceste modificări sunt locale, doar pentru această demonstrație.",confirmed:"Participanți confirmați",capacity:"Capacitate grup",price:"Preț (€)",advance:"Avans (€)",save:"SALVEAZĂ ÎN DEMO",group:"Informații despre grup",seats:"Locuri disponibile",note:"Afișăm doar rezervările confirmate de organizator.",gallery:"Galerie foto",schedule:"Program pe zile",accom:"Cazare",included:"Ce este inclus",excluded:"Ce nu este inclus",flights:"Informații despre zboruri",out:"Zbor dus",back:"Zbor retur",pending:"De confirmat",docs:"Viză și documente de călătorie",verify:"Verificare necesară",book:"SOLICITĂ REZERVAREA ↗",day:["Sosire și cazare","Activități și experiențe","Mic dejun și întoarcere"],adminSaved:"Modificările demonstrative au fost actualizate.",requestDemo:"Aceasta este o demonstrație. Solicitarea nu a fost transmisă.",flightInfo:"Aeroport de plecare → Aeroport de sosire. Companie, număr zbor, terminal și bagaje: de confirmat.",returnInfo:"Detaliile zborului retur vor fi confirmate.",visaInfo:"Cerințele depind de cetățenie și pașaport. Verifică viza, tranzitul, valabilitatea pașaportului și asigurarea din surse oficiale.",accomInfo:"Numele unității, adresa, tipul camerei și facilitățile vor fi publicate după confirmarea furnizorului.",includedInfo:"Serviciile incluse vor fi completate și confirmate înainte de publicarea ofertei.",excludedInfo:"Serviciile neincluse și cheltuielile personale vor fi precizate în oferta finală.",detailPending:"Programul și orele exacte vor fi confirmate de organizator."},
 EN:{navHome:"HOME",navTrips:"TRIPS",navAbout:"ABOUT",navContact:"CONTACT",future:"UPCOMING EXPERIENCES",hero:"Find your next journey.",heroSub:"Choose a month or explore all available trips.",monthLabel:"Select a month",allTrips:"All trips",availableTrips:"Available trips",reserve:"BOOK",advanceShort:"Deposit",seeAll:"VIEW ALL TRIPS ↗",empty:"There are no trips available this month.",aboutTitle:"More than a trip.",aboutText:"Experiences for people who want to discover places, meet people and collect authentic memories.",readAbout:"ABOUT US ↗",bookingTitle:"Request a booking",backTrip:"BACK TO TRIP",fullName:"Full name",phone:"Phone / WhatsApp",people:"Number of people",citizenship:"Citizenship / passport",otherCitizenship:"Other citizenship",message:"Message to the organizer",paymentMethod:"Payment method",cash:"Cash",bank:"Bank transfer",paymentSummary:"PAYMENT SUMMARY",totalPerPerson:"Total price / person",depositDue:"Deposit due",balanceDue:"Remaining balance",depositNote:"The deposit is paid after booking confirmation. The organizer will send payment instructions.",sendRequest:"SEND REQUEST ↗",demoNotice:"Demo only: bookings and payments are not real.",contactTitle:"Let's plan the next experience.",contactNote:"Official contact details will be added before launch. In-person meetings are also possible.",admin:"ADMINISTRATION ↗",adminTitle:"Demo administration",adminDemo:"These changes are local to this demonstration.",confirmed:"Confirmed participants",capacity:"Group capacity",price:"Price (€)",advance:"Deposit (€)",save:"SAVE DEMO CHANGES",group:"Group information",seats:"Available seats",note:"Only bookings confirmed by the organizer are counted.",gallery:"Photo gallery",schedule:"Day-by-day itinerary",accom:"Accommodation",included:"What's included",excluded:"What's not included",flights:"Flight information",out:"Outbound flight",back:"Return flight",pending:"To be confirmed",docs:"Visa & travel documents",verify:"Verification required",book:"REQUEST BOOKING ↗",day:["Arrival and check-in","Activities and experiences","Breakfast and return"],adminSaved:"Demo changes have been updated.",requestDemo:"This is a demo. Your request was not submitted.",flightInfo:"Departure airport → Arrival airport. Airline, flight number, terminal and baggage: to be confirmed.",returnInfo:"Return flight details will be confirmed.",visaInfo:"Requirements depend on citizenship and passport. Verify visa, transit, passport validity and insurance through official sources.",accomInfo:"Accommodation name, address, room type and facilities will be published after supplier confirmation.",includedInfo:"Included services will be confirmed before the offer is published.",excludedInfo:"Excluded services and personal expenses will be listed in the final offer.",detailPending:"The detailed schedule and exact times will be confirmed by the organizer."},
-RU:{navHome:"ГЛАВНАЯ",navTrips:"ПОЕЗДКИ",navAbout:"О НАС",navContact:"КОНТАКТЫ",future:"БУДУЩИЕ ПУТЕШЕСТВИЯ",hero:"Найди своё следующее путешествие.",heroSub:"Выбери месяц или посмотри все доступные поездки.",monthLabel:"Выбрать месяц",allTrips:"Все поездки",availableTrips:"Доступные поездки",reserve:"БРОНИРОВАТЬ",advanceShort:"Аванс",seeAll:"ВСЕ ПОЕЗДКИ ↗",empty:"В этом месяце поездок нет.",aboutTitle:"Больше, чем путешествие.",aboutText:"Впечатления для тех, кто хочет открывать новые места, знакомиться с людьми и собирать настоящие воспоминания.",readAbout:"О НАС ↗",bookingTitle:"Запросить бронирование",backTrip:"НАЗАД К ПОЕЗДКЕ",fullName:"Имя и фамилия",phone:"Телефон / WhatsApp",people:"Количество человек",citizenship:"Гражданство / паспорт",otherCitizenship:"Другое гражданство",message:"Сообщение организатору",paymentMethod:"Способ оплаты",cash:"Наличные",bank:"Банковский перевод",paymentSummary:"ИНФОРМАЦИЯ ОБ ОПЛАТЕ",totalPerPerson:"Полная цена / человек",depositDue:"Аванс к оплате",balanceDue:"Остаток",depositNote:"Аванс оплачивается после подтверждения бронирования. Организатор отправит инструкции по оплате.",sendRequest:"ОТПРАВИТЬ ЗАПРОС ↗",demoNotice:"Демонстрация: бронирование и оплата не настоящие.",contactTitle:"Давайте спланируем следующее путешествие.",contactNote:"Официальные контакты будут добавлены перед запуском.",admin:"АДМИНИСТРИРОВАНИЕ ↗",adminTitle:"Демо-администрирование",adminDemo:"Изменения доступны только в демонстрации.",confirmed:"Подтверждённые участники",capacity:"Вместимость группы",price:"Цена (€)",advance:"Аванс (€)",save:"СОХРАНИТЬ",group:"Информация о группе",seats:"Свободные места",note:"Учитываются только подтверждённые организатором бронирования.",gallery:"Фотогалерея",schedule:"Программа по дням",accom:"Проживание",included:"Включено",excluded:"Не включено",flights:"Информация о рейсах",out:"Туда",back:"Обратно",pending:"Уточняется",docs:"Виза и документы",verify:"Требуется проверка",book:"ЗАПРОСИТЬ БРОНИРОВАНИЕ ↗",day:["Прибытие и заселение","Активности и впечатления","Завтрак и возвращение"],adminSaved:"Демо-изменения обновлены.",requestDemo:"Это демонстрация. Запрос не отправлен.",flightInfo:"Аэропорт отправления → аэропорт прибытия. Авиакомпания, номер рейса, терминал и багаж уточняются.",returnInfo:"Детали обратного рейса будут подтверждены.",visaInfo:"Требования зависят от гражданства и паспорта. Проверь визу, транзит, срок действия паспорта и страховку по официальным источникам.",accomInfo:"Название жилья, адрес, тип номера и удобства будут опубликованы после подтверждения поставщика.",includedInfo:"Включённые услуги будут подтверждены до публикации предложения.",excludedInfo:"Не включённые услуги и личные расходы будут указаны в финальном предложении.",detailPending:"Подробная программа и точное время будут подтверждены организатором."}
+RU:{navHome:"ГЛАВНАЯ",navTrips:"ПОЕЗДКИ",navAbout:"О НАС",navContact:"КОНТАКТЫ",future:"БУДУЩИЕ ПУТЕШЕСТВИЯ",hero:"Найди своё следующее путешествие.",heroSub:"Выбери месяц или посмотри все доступные поездки.",monthLabel:"Выбрать месяц",allTrips:"Все поездки",availableTrips:"Доступные поездки",reserve:"БРОНИРОВАТЬ",advanceShort:"Аванс",seeAll:"СМОТРЕТЬ ВСЕ ПОЕЗДКИ ↗",empty:"В этом месяце поездок нет.",aboutTitle:"Больше, чем путешествие.",aboutText:"Впечатления для тех, кто хочет открывать новые места, знакомиться с людьми и создавать настоящие воспоминания.",readAbout:"О НАС ↗",bookingTitle:"Запросить бронирование",backTrip:"НАЗАД К ПОЕЗДКЕ",fullName:"Имя и фамилия",phone:"Телефон / WhatsApp",people:"Количество человек",citizenship:"Гражданство / паспорт",otherCitizenship:"Другое гражданство",message:"Сообщение организатору",paymentMethod:"Способ оплаты",cash:"Наличные",bank:"Банковский перевод",paymentSummary:"ИТОГО К ОПЛАТЕ",totalPerPerson:"Полная цена / человек",depositDue:"Предоплата",balanceDue:"Остаток к оплате",depositNote:"Предоплата вносится после подтверждения бронирования. Организатор отправит инструкции по оплате.",sendRequest:"ОТПРАВИТЬ ЗАПРОС ↗",demoNotice:"Демонстрация: бронирования и платежи не настоящие.",contactTitle:"Давайте спланируем новое путешествие.",contactNote:"Официальные контакты будут добавлены перед запуском. Возможны личные встречи.",admin:"УПРАВЛЕНИЕ ↗",adminTitle:"Демонстрационное управление",adminDemo:"Изменения действуют только в этой демонстрации.",confirmed:"Подтверждённые участники",capacity:"Вместимость группы",price:"Цена (€)",advance:"Предоплата (€)",save:"СОХРАНИТЬ ДЕМО",group:"Информация о группе",seats:"Свободные места",note:"Учитываются только бронирования, подтверждённые организатором.",gallery:"Фотогалерея",schedule:"Программа по дням",accom:"Проживание",included:"Что включено",excluded:"Что не включено",flights:"Информация о рейсах",out:"Перелёт туда",back:"Обратный перелёт",pending:"Уточняется",docs:"Виза и документы для поездки",verify:"Требуется проверка",book:"ЗАПРОСИТЬ БРОНИРОВАНИЕ ↗",day:["Прибытие и заселение","Активности и впечатления","Завтрак и возвращение"],adminSaved:"Демонстрационные изменения обновлены.",requestDemo:"Это демонстрация. Запрос не отправлен.",flightInfo:"Аэропорт отправления → аэропорт прибытия. Авиакомпания, номер рейса, терминал и багаж: уточняются.",returnInfo:"Детали обратного рейса будут подтверждены.",visaInfo:"Требования зависят от гражданства и паспорта. Проверьте визу, транзит, срок действия паспорта и страховку по официальным источникам.",accomInfo:"Название жилья, адрес, тип номера и удобства будут опубликованы после подтверждения поставщика.",includedInfo:"Включённые услуги будут подтверждены до публикации предложения.",excludedInfo:"Дополнительные услуги и личные расходы будут указаны в окончательном предложении.",detailPending:"Подробная программа и точное время будут подтверждены организатором."}
 };
 
-const $=s=>document.querySelector(s);
-let lang="RO",theme="dark",selectedTrip="bucovina";
+let lang="RO", theme="dark", selectedTrip="bucovina";
 let adminData={confirmed:18,capacity:24,price:300,advance:100};
 const SUPABASE_URL="https://kjtjzbwgdgdgudupezcf.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY="sb_publishable_y3tV0UqsRntr4kS6te3bIQ_mulKzGFV";
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-let adminSession=null;
+const SUPABASE_KEY="sb_publishable_y3tV0UqsRntr4kS6te3bIQ_mulKzGFV";
 const ADMIN_EMAIL="cotovicivalentin@gmail.com";
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let adminSession=null;
 
-function t(){return dict[lang]}
-function money(n){return `${Number(n).toLocaleString(lang==="RO"?"ro-RO":lang==="RU"?"ru-RU":"en-US")} €`}
-function buildMonthOptions(){
- const s=$("#monthFilter");
- s.innerHTML=`<option value="all">${lang==="RO"?"Toate lunile":lang==="EN"?"All months":"Все месяцы"}</option>`+
- months[lang].map((m,i)=>`<option value="${i}">${m}</option>`).join("");
+async function loadPersistentSettings(){
+ const {data,error}=await sb.from("trip_settings").select("*").eq("trip_id","bucovina").maybeSingle();
+ if(error){console.error(error);return;}
+ if(data){
+  adminData={confirmed:data.confirmed,capacity:data.capacity,price:Number(data.price),advance:Number(data.advance)};
+  ["adminConfirmed","adminCapacity","adminPrice","adminAdvance"].forEach((id,i)=>document.getElementById(id).value=[adminData.confirmed,adminData.capacity,adminData.price,adminData.advance][i]);
+  const trip=trips.find(x=>x.id==="bucovina");
+  trip.price=adminData.price;
+  trip.advance=adminData.advance;
+  renderCards();
+  if(!$("#detailPage").hidden)renderDetail();
+ }
 }
-function setLanguage(code){
- lang=code;
- document.documentElement.lang=code.toLowerCase();
- document.querySelectorAll("[data-lang]").forEach(b=>{b.classList.toggle("active",b.dataset.lang===code);b.setAttribute("aria-pressed",b.dataset.lang===code?"true":"false")});
- document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(t()[k])el.textContent=t()[k]});
- buildMonthOptions();renderCards();
+
+function showAdminState(ok){
+ $("#adminLogin").hidden=ok;
+ $("#adminEditor").hidden=!ok;
+ $("#adminLogout").hidden=!ok;
+}
+
+async function checkAdminSession(){
+ const {data}=await sb.auth.getSession();
+ adminSession=data.session;
+ const allowed=!!adminSession&&adminSession.user.email===ADMIN_EMAIL;
+ if(adminSession&&!allowed){
+  await sb.auth.signOut();
+  adminSession=null;
+ }
+ showAdminState(allowed);
+ if(allowed)await loadPersistentSettings();
+}
+
+const $=s=>document.querySelector(s);
+const t=()=>dict[lang];
+
+function money(n){return `${Number(n).toLocaleString("en-US")} €`}
+
+function setLanguage(next){
+ lang=next;
+ document.documentElement.lang=next.toLowerCase();
+ document.querySelectorAll("[data-lang]").forEach(b=>{
+  b.classList.toggle("active",b.dataset.lang===next);
+  b.setAttribute("aria-pressed",b.dataset.lang===next?"true":"false");
+ });
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const k=el.dataset.i18n;
+  if(t()[k])el.textContent=t()[k];
+ });
+ buildMonthOptions();
+ renderCards();
  if(!$("#detailPage").hidden)renderDetail();
  if(!$("#bookingPage").hidden)updateBookingSummary();
- renderStaticPage("about");renderStaticPage("contact");
+ renderStaticPage("about");
+ renderStaticPage("contact");
 }
+
+function buildMonthOptions(){
+ const s=$("#monthFilter");
+ const selected=s.value||"all";
+ s.innerHTML=`<option value="all">${lang==="RO"?"Toate lunile":lang==="EN"?"All months":"Все месяцы"}</option>`+
+ months[lang].map((m,i)=>`<option value="${i}">${m}</option>`).join("");
+ s.value=selected;
+}
+
 function addTripSliderStyles(){
  if(document.getElementById("trip-slider-styles"))return;
- const s=document.createElement("style");s.id="trip-slider-styles";
- s.textContent=`.trip-image-slider{position:relative;overflow:hidden;border-radius:20px;aspect-ratio:1.22/1;background:var(--panel)}.trip-image-slider .trip-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .65s}.trip-image-slider .trip-slide.is-active{opacity:1}.trip-slider-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:40px;height:40px;border:1px solid #ffffff80;border-radius:50%;background:#0008;color:white;font-size:24px;cursor:pointer}.trip-slider-arrow.prev{left:12px}.trip-slider-arrow.next{right:12px}.trip-slider-dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:7px;z-index:2}.trip-slider-dot{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#ffffff80;cursor:pointer}.trip-slider-dot.is-active{background:#fff;width:20px;border-radius:8px}`;
+ const s=document.createElement("style");
+ s.id="trip-slider-styles";
+ s.textContent=`
+ .trip-image-slider{position:relative;overflow:hidden;border-radius:20px;aspect-ratio:1.22/1;background:var(--panel)}
+ .trip-image-slider .trip-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .65s}
+ .trip-image-slider .trip-slide.is-active{opacity:1}
+ .trip-slider-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:40px;height:40px;border:1px solid #ffffff80;border-radius:50%;background:#0008;color:white;font-size:24px;cursor:pointer}
+ .trip-slider-arrow.prev{left:12px}.trip-slider-arrow.next{right:12px}
+ .trip-slider-dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:7px;z-index:2}
+ .trip-slider-dot{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#ffffff80;cursor:pointer}
+ .trip-slider-dot.is-active{background:#fff;width:20px;border-radius:8px}`;
  document.head.append(s);
 }
+
 function tripImages(x){
  if(x.id==="bucovina")return [x.image,x.detailImage,...x.gallery].filter(Boolean);
  return [x.image,...x.gallery].filter(Boolean);
 }
+
 function renderCards(){
- const list=$("#tripCards"),filter=$("#monthFilter").value;
+ const list=$("#tripCards");
+ const filter=$("#monthFilter").value;
  const visible=trips.filter(x=>filter==="all"||String(x.month)===filter);
  $("#emptyState").hidden=visible.length>0;
  list.innerHTML="";
  visible.forEach(x=>{
   const images=tripImages(x);
-  const card=document.createElement("article");card.className="trip-card";
-  const slider=images.length>1?`<div class="trip-image-slider" aria-label="${x.name[lang]}"><img class="trip-slide is-active" src="${images[0]}" alt="${x.name[lang]}" loading="lazy">${images.slice(1).map((src,i)=>`<img class="trip-slide" src="${src}" alt="${x.name[lang]} ${i+2}" loading="lazy">`).join("")}<button class="trip-slider-arrow prev" type="button" aria-label="Previous image">‹</button><button class="trip-slider-arrow next" type="button" aria-label="Next image">›</button><div class="trip-slider-dots">${images.map((_,i)=>`<button class="trip-slider-dot ${i===0?"is-active":""}" type="button" aria-label="Image ${i+1}"></button>`).join("")}</div></div>`:`<img class="trip-image" src="${images[0]}" alt="${x.name[lang]}" loading="lazy">`;
+  const card=document.createElement("article");
+  card.className="trip-card";
+  const slider=images.length>1?`
+   <div class="trip-image-slider" aria-label="${x.name[lang]}">
+    <img class="trip-slide is-active" src="${images[0]}" alt="${x.name[lang]}" loading="lazy">
+    ${images.slice(1).map((src,i)=>`<img class="trip-slide" src="${src}" alt="${x.name[lang]} ${i+2}" loading="lazy">`).join("")}
+    <button class="trip-slider-arrow prev" type="button" aria-label="Previous image">‹</button>
+    <button class="trip-slider-arrow next" type="button" aria-label="Next image">›</button>
+    <div class="trip-slider-dots">${images.map((_,i)=>`<button class="trip-slider-dot ${i===0?"is-active":""}" type="button" aria-label="Image ${i+1}"></button>`).join("")}</div>
+   </div>`:`<img class="trip-image" src="${images[0]}" alt="${x.name[lang]}" loading="lazy">`;
   card.innerHTML=`
    ${slider}
    <div class="trip-meta"><span>${x.country[lang]}</span><span>${x.duration[lang]}</span></div>
@@ -73,30 +143,122 @@ function renderCards(){
  list.querySelectorAll("[data-trip]").forEach(b=>b.addEventListener("click",()=>openTrip(b.dataset.trip)));
  addTripSliderStyles();
  list.querySelectorAll(".trip-image-slider").forEach(slider=>{
-  const slides=[...slider.querySelectorAll(".trip-slide")],dots=[...slider.querySelectorAll(".trip-slider-dot")];
+  const slides=[...slider.querySelectorAll(".trip-slide")];
+  const dots=[...slider.querySelectorAll(".trip-slider-dot")];
   let current=0,timer;
-  const show=index=>{current=(index+slides.length)%slides.length;slides.forEach((img,i)=>img.classList.toggle("is-active",i===current));dots.forEach((dot,i)=>dot.classList.toggle("is-active",i===current))};
+  const show=index=>{
+   current=(index+slides.length)%slides.length;
+   slides.forEach((img,i)=>img.classList.toggle("is-active",i===current));
+   dots.forEach((dot,i)=>dot.classList.toggle("is-active",i===current));
+  };
   const stop=()=>{if(timer)clearInterval(timer)};
   const start=()=>{stop();timer=setInterval(()=>show(current+1),4200)};
   slider.querySelector(".prev").addEventListener("click",()=>{show(current-1);start()});
   slider.querySelector(".next").addEventListener("click",()=>{show(current+1);start()});
   dots.forEach((dot,i)=>dot.addEventListener("click",()=>{show(i);start()}));
-  slider.addEventListener("mouseenter",stop);slider.addEventListener("mouseleave",start);slider.addEventListener("focusin",stop);slider.addEventListener("focusout",start);start();
+  slider.addEventListener("mouseenter",stop);
+  slider.addEventListener("mouseleave",start);
+  slider.addEventListener("focusin",stop);
+  slider.addEventListener("focusout",start);
+  start();
  });
 }
+
 function getTrip(){return trips.find(x=>x.id===selectedTrip)||trips[0]}
 
+function addAccommodationStyles(){
+ if(document.getElementById("accommodation-styles"))return;
+ const style=document.createElement("style");
+ style.id="accommodation-styles";
+ style.textContent=`
+ .accommodation-card{padding:0;overflow:hidden}
+ .accommodation-photo-placeholder{
+  min-height:220px;aspect-ratio:16/9;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;padding:22px;text-align:center;
+  background:linear-gradient(135deg,var(--panel),var(--bg));
+  border-bottom:1px solid var(--line);
+  color:var(--muted);font-size:12px;letter-spacing:.09em
+ }
+ .accommodation-photo-icon{font-size:58px;line-height:1;color:var(--muted);opacity:.7}
+ .accommodation-copy{padding:18px}
+ .accommodation-copy h3{margin:12px 0 8px;font-size:22px}
+ .accommodation-copy p{margin:7px 0;color:var(--muted)}`;
+ document.head.append(style);
+}
+
 function renderDetail(){
+ addAccommodationStyles();
  const x=getTrip(),d=$("#tripDetail");
  d.innerHTML=`
- <p class="detail-country">${x.country[lang]} / ${x.duration[lang]}</p><h1 class="detail-title">${x.name[lang]}</h1><p class="detail-date">${x.date}</p><p class="detail-price">${money(x.price)}</p><p class="detail-description">${x.desc[lang]}</p>
+ <p class="detail-country">${x.country[lang]} / ${x.duration[lang]}</p>
+ <h1 class="detail-title">${x.name[lang]}</h1>
+ <p class="detail-date">${x.date}</p>
+ <p class="detail-price">${money(x.price)}</p>
+ <p class="detail-description">${x.desc[lang]}</p>
  <img class="detail-hero" src="${x.detailImage||x.image}" alt="${x.name[lang]}">
- <section class="detail-section"><p class="eyebrow">BOOKING TRANSPARENCY</p><h2>${t().group}</h2><div class="group-stats"><div><div class="stat-number">${x.id==="bucovina"?adminData.confirmed:0}</div><div class="stat-label">${t().confirmed}</div></div><div><div class="stat-number">${x.id==="bucovina"?adminData.capacity:20}</div><div class="stat-label">${t().capacity}</div></div><div><div class="stat-number">${x.id==="bucovina"?Math.max(0,adminData.capacity-adminData.confirmed):20}</div><div class="stat-label">${t().seats}</div></div></div><p class="transparency-note">${t().note}</p><button class="pill-button primary full" id="detailBook">${t().book}</button></section>
- <section class="detail-section"><h2>${t().gallery}</h2><div class="gallery">${x.gallery.map((src,i)=>`<img src="${src}" alt="${x.name[lang]} — ${i+1}" loading="lazy">`).join("")}</div></section>
- <section class="detail-section"><h2>${t().schedule}</h2>${t().day.map((name,i)=>`<details class="accordion"><summary>ZIUA ${i+1} — ${name}</summary><div class="accordion-content">${t().detailPending}</div></details>`).join("")}</section>
- <section class="info-card"><h3>${t().accom}</h3><p>${t().accomInfo}</p></section><section class="info-card"><h3>${t().included}</h3><p>${t().includedInfo}</p></section><section class="info-card"><h3>${t().excluded}</h3><p>${t().excludedInfo}</p></section>
- <section class="detail-section"><h2>${t().flights}</h2><div class="info-card"><span class="status">${t().pending}</span><h3>✈ ${t().out}</h3><div class="flight-time">— — : — —</div><p>${t().flightInfo}</p><hr><span class="status">${t().pending}</span><h3>✈ ${t().back}</h3><div class="flight-time">— — : — —</div><p>${t().returnInfo}</p></div></section>
- <section class="detail-section"><h2>${t().docs}</h2><div class="info-card"><span class="status">${t().verify}</span><p>${t().visaInfo}</p></div></section>
+
+ <section class="detail-section">
+  <p class="eyebrow">BOOKING TRANSPARENCY</p>
+  <h2>${t().group}</h2>
+  <div class="group-stats">
+   <div><div class="stat-number">${x.id==="bucovina"?adminData.confirmed:0}</div><div class="stat-label">${t().confirmed}</div></div>
+   <div><div class="stat-number">${x.id==="bucovina"?adminData.capacity:20}</div><div class="stat-label">${t().capacity}</div></div>
+   <div><div class="stat-number">${x.id==="bucovina"?Math.max(0,adminData.capacity-adminData.confirmed):20}</div><div class="stat-label">${t().seats}</div></div>
+  </div>
+  <p class="transparency-note">${t().note}</p>
+  <button class="pill-button primary full" id="detailBook">${t().book}</button>
+ </section>
+
+ <section class="detail-section">
+  <h2>${t().gallery}</h2>
+  <div class="gallery">${x.gallery.map((src,i)=>`<img src="${src}" alt="${x.name[lang]} — ${i+1}" loading="lazy">`).join("")}</div>
+ </section>
+
+ <section class="detail-section">
+  <h2>${t().schedule}</h2>
+  ${t().day.map((name,i)=>`<details class="accordion"><summary>ZIUA ${i+1} — ${name}</summary><div class="accordion-content">${t().detailPending}</div></details>`).join("")}
+ </section>
+
+ <section class="detail-section accommodation-section">
+  <h2>${t().accom}</h2>
+  <div class="info-card accommodation-card">
+   <div class="accommodation-photo-placeholder" role="img" aria-label="${lang==="RO"?"Fotografia cazării va fi adăugată":lang==="EN"?"Accommodation photo will be added":"Фотография жилья будет добавлена"}">
+    <span class="accommodation-photo-icon" aria-hidden="true">⌂</span>
+    <span>${lang==="RO"?"FOTOGRAFIA CĂZĂRII VA FI ADĂUGATĂ":lang==="EN"?"ACCOMMODATION PHOTO WILL BE ADDED":"ФОТОГРАФИЯ ЖИЛЬЯ БУДЕТ ДОБАВЛЕНА"}</span>
+   </div>
+   <div class="accommodation-copy">
+    <span class="status">${t().pending}</span>
+    <h3>${lang==="RO"?"Numele cazării — de confirmat":lang==="EN"?"Accommodation name — to be confirmed":"Название жилья — уточняется"}</h3>
+    <p>${lang==="RO"?"Descrierea cazării va fi adăugată după confirmare.":lang==="EN"?"Accommodation details will be added once confirmed.":"Описание жилья будет добавлено после подтверждения."}</p>
+    <p class="small-note">${lang==="RO"?"Tipul camerei și facilitățile — de confirmat.":lang==="EN"?"Room type and amenities — to be confirmed.":"Тип номера и удобства — уточняются."}</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="info-card"><h3>${t().included}</h3><p>${t().includedInfo}</p></section>
+ <section class="info-card"><h3>${t().excluded}</h3><p>${t().excludedInfo}</p></section>
+
+ <section class="detail-section">
+  <h2>${t().flights}</h2>
+  <div class="info-card">
+   <span class="status">${t().pending}</span>
+   <h3>✈ ${t().out}</h3>
+   <div class="flight-time">— — : — —</div>
+   <p>${t().flightInfo}</p>
+   <hr>
+   <span class="status">${t().pending}</span>
+   <h3>✈ ${t().back}</h3>
+   <div class="flight-time">— — : — —</div>
+   <p>${t().returnInfo}</p>
+  </div>
+ </section>
+
+ <section class="detail-section">
+  <h2>${t().docs}</h2>
+  <div class="info-card"><span class="status">${t().verify}</span><p>${t().visaInfo}</p></div>
+ </section>
+
  <button class="pill-button primary full" id="detailBookBottom">${t().book}</button>`;
  $("#detailBook").addEventListener("click",openBooking);
  $("#detailBookBottom").addEventListener("click",openBooking);
@@ -107,6 +269,7 @@ function showPage(name){
  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",(name==="home"&&b.dataset.page==="home")||(name===b.dataset.page)));
  window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function openTrip(id){selectedTrip=id;renderDetail();showPage("detail")}
 function openBooking(){updateBookingSummary();$("#bookingFeedback").hidden=true;showPage("booking")}
 function updateBookingSummary(){
@@ -151,7 +314,9 @@ document.querySelectorAll("[data-scroll-trips]").forEach(b=>b.addEventListener("
  setTimeout(()=>$("#tripsAnchor").scrollIntoView({behavior:"smooth"}),100);
 }));
 
-emailjs.init({publicKey:"r2KMPkNg5nTUn94VP"});
+emailjs.init({
+ publicKey:"r2KMPkNg5nTUn94VP"
+});
 
 $("#bookingForm").addEventListener("submit",async e=>{
  e.preventDefault();
@@ -163,8 +328,11 @@ $("#bookingForm").addEventListener("submit",async e=>{
  const people=Number(data.get("people"));
  const citizenshipNames={md:"Republica Moldova",ro:"România",other:"Altă cetățenie"};
  const templateParams={
-  trip:trip.name[lang],date:trip.date,name:data.get("fullName"),
-  phone:data.get("phone"),people:people,
+  trip:trip.name[lang],
+  date:trip.date,
+  name:data.get("fullName"),
+  phone:data.get("phone"),
+  people:people,
   citizenship:citizenshipNames[data.get("citizenship")],
   payment:data.get("payment"),
   total:money(trip.price*people),
@@ -175,49 +343,25 @@ $("#bookingForm").addEventListener("submit",async e=>{
  button.textContent="SE TRIMITE...";
  try{
   await emailjs.send("service_55c838n","template_alwjyte",templateParams);
-  feedback.textContent=lang==="RO"?"Solicitarea a fost trimisă cu succes! Te vom contacta pentru confirmare.":lang==="EN"?"Your request was sent successfully! We will contact you to confirm.":"Запрос успешно отправлен! Мы свяжемся с вами для подтверждения.";
+  feedback.textContent=
+   lang==="RO"?"Solicitarea a fost trimisă cu succes! Te vom contacta pentru confirmare.":
+   lang==="EN"?"Your request was sent successfully! We will contact you to confirm.":
+   "Запрос успешно отправлен! Мы свяжемся с вами для подтверждения.";
   feedback.hidden=false;
   form.reset();
   updateBookingSummary();
  }catch(error){
   console.error("EmailJS error:",error);
-  feedback.textContent=lang==="RO"?"Nu am putut trimite solicitarea. Te rugăm să încerci din nou.":lang==="EN"?"We couldn't send your request. Please try again.":"Не удалось отправить запрос. Попробуйте ещё раз.";
+  feedback.textContent=
+   lang==="RO"?"Nu am putut trimite solicitarea. Te rugăm să încerci din nou.":
+   lang==="EN"?"We couldn't send your request. Please try again.":
+   "Не удалось отправить запрос. Попробуйте ещё раз.";
   feedback.hidden=false;
  }finally{
   button.disabled=false;
   button.textContent=t().sendRequest;
  }
 });
-
-async function loadPersistentSettings(){
- const {data,error}=await sb.from("trip_settings").select("*").eq("trip_id","bucovina").maybeSingle();
- if(error){console.error("Supabase read error:",error);return;}
- if(!data)return;
- adminData={confirmed:data.confirmed,capacity:data.capacity,price:Number(data.price),advance:Number(data.advance)};
- const trip=trips.find(x=>x.id==="bucovina");
- trip.price=adminData.price;
- trip.advance=adminData.advance;
- renderCards();
- if(!$("#detailPage").hidden)renderDetail();
-}
-
-function showAdminState(ok){
- $("#adminLogin").hidden=ok;
- $("#adminEditor").hidden=!ok;
- $("#adminLogout").hidden=!ok;
-}
-
-async function checkAdminSession(){
- const {data}=await sb.auth.getSession();
- adminSession=data.session;
- const allowed=!!adminSession&&adminSession.user.email===ADMIN_EMAIL;
- if(adminSession&&!allowed){
-  await sb.auth.signOut();
-  adminSession=null;
- }
- showAdminState(allowed);
- if(allowed)await loadPersistentSettings();
-}
 
 $("#adminToggle").addEventListener("click",async()=>{
  $("#adminPanel").hidden=!$("#adminPanel").hidden;
