@@ -84,7 +84,7 @@ $("#bookingForm").addEventListener("submit", async e => {
   try {
     await emailjs.send(
       "service_55c838n",
-      "94e6ry7",
+      "template_alwjyte",
       templateParams
     );
 
