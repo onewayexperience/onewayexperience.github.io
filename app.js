@@ -171,20 +171,57 @@ function addAccommodationStyles(){
  const style=document.createElement("style");
  style.id="accommodation-styles";
  style.textContent=`
- .accommodation-card{padding:0;overflow:hidden}
- .accommodation-photo-placeholder{
-  min-height:220px;aspect-ratio:16/9;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:12px;padding:22px;text-align:center;
-  background:linear-gradient(135deg,var(--panel),var(--bg));
-  border-bottom:1px solid var(--line);
-  color:var(--muted);font-size:12px;letter-spacing:.09em
- }
- .accommodation-photo-icon{font-size:58px;line-height:1;color:var(--muted);opacity:.7}
- .accommodation-copy{padding:18px}
- .accommodation-copy h3{margin:12px 0 8px;font-size:22px}
- .accommodation-copy p{margin:7px 0;color:var(--muted)}`;
+ .accommodation-section{margin-top:34px}
+ .accommodation-heading{margin-bottom:22px}
+ .accommodation-name{font-size:clamp(25px,4vw,34px);font-weight:600;margin:10px 0 18px}
+ .accommodation-main-photo{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:20px;margin:16px 0 12px}
+ .accommodation-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 22px}
+ .accommodation-gallery img{width:100%;aspect-ratio:1.2/1;object-fit:cover;border-radius:16px;display:block}
+ .accommodation-gallery-count{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;letter-spacing:.06em;margin:14px 0 26px}
+ .accommodation-divider{border:0;border-top:1px solid var(--line);margin:24px 0 34px}
+ .accommodation-details-title{font-size:clamp(23px,3.5vw,30px);margin:0 0 24px}
+ .accommodation-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}
+ .accommodation-fact-label{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:15px;margin-bottom:12px}
+ .accommodation-fact-icon{font-size:21px;line-height:1}
+ .accommodation-fact-value{font-size:22px;font-weight:600;line-height:1.25}
+ .accommodation-included{display:flex;align-items:flex-start;gap:12px;font-size:19px;font-weight:600;margin:28px 0 16px}
+ .accommodation-check{color:#57c58a;font-size:22px}
+ .accommodation-disclaimer{color:var(--muted);font-size:14px;line-height:1.6;margin:0}
+ @media(max-width:480px){.accommodation-facts{gap:20px 12px}.accommodation-fact-value{font-size:19px}.accommodation-gallery{gap:8px}.accommodation-gallery img{border-radius:13px}}
+ `;
  document.head.append(style);
+}
+
+function accommodationSection(x){
+ const images=[x.detailImage||x.image,...x.gallery].filter(Boolean);
+ const isBucovina=x.id==="bucovina";
+ const facts=isBucovina?[
+  {icon:"⌂",label:lang==="RO"?"Tip cazare":lang==="EN"?"Accommodation type":"Тип проживания",value:lang==="RO"?"Vilă":lang==="EN"?"Villa":"Вилла"},
+  {icon:"♧",label:lang==="RO"?"Unități":lang==="EN"?"Units":"Объекты",value:lang==="RO"?"1 vilă":lang==="EN"?"1 villa":"1 вилла"},
+  {icon:"▤",label:lang==="RO"?"Apartamente":lang==="EN"?"Apartments":"Апартаменты",value:lang==="RO"?"6 apartamente":lang==="EN"?"6 apartments":"6 апартаментов"},
+  {icon:"♨",label:lang==="RO"?"Mic dejun":lang==="EN"?"Breakfast":"Завтрак",value:lang==="RO"?"Inclus":lang==="EN"?"Included":"Включён"}
+ ]:[
+  {icon:"⌂",label:lang==="RO"?"Tip cazare":lang==="EN"?"Accommodation type":"Тип проживания",value:t().pending},
+  {icon:"♧",label:lang==="RO"?"Unități":lang==="EN"?"Units":"Объекты",value:t().pending},
+  {icon:"▤",label:lang==="RO"?"Camere":lang==="EN"?"Rooms":"Номера",value:t().pending},
+  {icon:"♨",label:lang==="RO"?"Mic dejun":lang==="EN"?"Breakfast":"Завтрак",value:t().pending}
+ ];
+ const title=isBucovina?"Vila Bucovina":lang==="RO"?"Cazare — "+x.name[lang]:lang==="EN"?"Accommodation — "+x.name[lang]:"Проживание — "+x.name[lang];
+ const disclaimer=lang==="RO"?"Fotografiile și detaliile sunt ilustrative. Informațiile finale despre cazare vor fi confirmate de organizator.":lang==="EN"?"Photos and details are illustrative. Final accommodation information will be confirmed by the organizer.":"Фотографии и сведения приведены для примера. Окончательная информация о проживании будет подтверждена организатором.";
+ return `
+ <section class="detail-section accommodation-section">
+  <h2>${t().accom}</h2>
+  <h3 class="accommodation-name">${title}</h3>
+  <img class="accommodation-main-photo" src="${images[0]}" alt="${title}" loading="lazy">
+  <div class="accommodation-gallery">${images.slice(1).map((src,i)=>`<img src="${src}" alt="${title} — ${i+1}" loading="lazy">`).join("")}</div>
+  <div class="accommodation-gallery-count"><span>${lang==="RO"?"GALERIE FOTO":lang==="EN"?"PHOTO GALLERY":"ФОТОГАЛЕРЕЯ"}</span><span>01 / ${String(images.length).padStart(2,"0")}</span></div>
+  <hr class="accommodation-divider">
+  <h3 class="accommodation-details-title">${lang==="RO"?"Detalii despre cazare":lang==="EN"?"Accommodation details":"Информация о проживании"}</h3>
+  <div class="accommodation-facts">${facts.map(f=>`<div><div class="accommodation-fact-label"><span class="accommodation-fact-icon">${f.icon}</span>${f.label}</div><div class="accommodation-fact-value">${f.value}</div></div>`).join("")}</div>
+  <hr class="accommodation-divider">
+  <div class="accommodation-included"><span class="accommodation-check">✓</span><span>${lang==="RO"?"Cazarea este inclusă în preț.":lang==="EN"?"Accommodation is included in the price.":"Проживание включено в стоимость."}</span></div>
+  <p class="accommodation-disclaimer">${disclaimer}</p>
+ </section>`;
 }
 
 function renderDetail(){
@@ -220,21 +257,7 @@ function renderDetail(){
   ${t().day.map((name,i)=>`<details class="accordion"><summary>ZIUA ${i+1} — ${name}</summary><div class="accordion-content">${t().detailPending}</div></details>`).join("")}
  </section>
 
- <section class="detail-section accommodation-section">
-  <h2>${t().accom}</h2>
-  <div class="info-card accommodation-card">
-   <div class="accommodation-photo-placeholder" role="img" aria-label="${lang==="RO"?"Fotografia cazării va fi adăugată":lang==="EN"?"Accommodation photo will be added":"Фотография жилья будет добавлена"}">
-    <span class="accommodation-photo-icon" aria-hidden="true">⌂</span>
-    <span>${lang==="RO"?"FOTOGRAFIA CĂZĂRII VA FI ADĂUGATĂ":lang==="EN"?"ACCOMMODATION PHOTO WILL BE ADDED":"ФОТОГРАФИЯ ЖИЛЬЯ БУДЕТ ДОБАВЛЕНА"}</span>
-   </div>
-   <div class="accommodation-copy">
-    <span class="status">${t().pending}</span>
-    <h3>${lang==="RO"?"Numele cazării — de confirmat":lang==="EN"?"Accommodation name — to be confirmed":"Название жилья — уточняется"}</h3>
-    <p>${lang==="RO"?"Descrierea cazării va fi adăugată după confirmare.":lang==="EN"?"Accommodation details will be added once confirmed.":"Описание жилья будет добавлено после подтверждения."}</p>
-    <p class="small-note">${lang==="RO"?"Tipul camerei și facilitățile — de confirmat.":lang==="EN"?"Room type and amenities — to be confirmed.":"Тип номера и удобства — уточняются."}</p>
-   </div>
-  </div>
- </section>
+ ${accommodationSection(x)}
 
  <section class="info-card"><h3>${t().included}</h3><p>${t().includedInfo}</p></section>
  <section class="info-card"><h3>${t().excluded}</h3><p>${t().excludedInfo}</p></section>
@@ -431,4 +454,3 @@ renderStaticPage("about");
 renderStaticPage("contact");
 loadPersistentSettings();
 checkAdminSession();
-
