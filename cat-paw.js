@@ -7,17 +7,14 @@
   style.textContent = `
     #oneway-cat-paw {
       position: fixed;
-      top: 325px;
-      right: -12px;
-      width: clamp(85px, 19vw, 125px);
-      z-index: 9999;
+      top: clamp(140px, 22vh, 190px);
+      right: -18px;
+      width: clamp(95px, 21vw, 125px);
+      z-index: 99999;
       pointer-events: none;
       opacity: 0;
-      transform: translate(110%, 20%) rotate(-25deg);
-      transform-origin: bottom right;
-      animation: onewayCatGreeting 5s ease-in-out 2s 2;
-      animation-fill-mode: both;
-      will-change: transform, opacity;
+      transform: translateX(110%);
+      animation: pawGreeting 5s ease-in-out 2s 2 both;
     }
 
     #oneway-cat-paw img {
@@ -26,20 +23,20 @@
       height: auto;
     }
 
-    @keyframes onewayCatGreeting {
+    @keyframes pawGreeting {
       0%, 18% {
         opacity: 0;
-        transform: translate(110%, 20%) rotate(-25deg);
+        transform: translateX(110%);
       }
 
       30%, 62% {
         opacity: 1;
-        transform: translate(0, 0) rotate(-25deg);
+        transform: translateX(0);
       }
 
       78%, 100% {
         opacity: 0;
-        transform: translate(110%, 20%) rotate(-25deg);
+        transform: translateX(110%);
       }
     }
 
@@ -57,7 +54,7 @@
   paw.id = "oneway-cat-paw";
 
   const image = document.createElement("img");
-  image.src = "cat-paw-transparent.webp";
+  image.src = "cat-paw-greeting.gif";
   image.alt = "";
 
   paw.appendChild(image);
