@@ -84,4 +84,207 @@ function renderCards(){
   slider.addEventListener("mouseenter",stop);slider.addEventListener("mouseleave",start);slider.addEventListener("focusin",stop);slider.addEventListener("focusout",start);start();
  });
 }
+function getTrip(){return trips.find(x=>x.id===selectedTrip)||trips[0]}
+
+function renderDetail(){
+ const x=getTrip(),d=$("#tripDetail");
+ d.innerHTML=`
+ <p class="detail-country">${x.country[lang]} / ${x.duration[lang]}</p><h1 class="detail-title">${x.name[lang]}</h1><p class="detail-date">${x.date}</p><p class="detail-price">${money(x.price)}</p><p class="detail-description">${x.desc[lang]}</p>
+ <img class="detail-hero" src="${x.detailImage||x.image}" alt="${x.name[lang]}">
+ <section class="detail-section"><p class="eyebrow">BOOKING TRANSPARENCY</p><h2>${t().group}</h2><div class="group-stats"><div><div class="stat-number">${x.id==="bucovina"?adminData.confirmed:0}</div><div class="stat-label">${t().confirmed}</div></div><div><div class="stat-number">${x.id==="bucovina"?adminData.capacity:20}</div><div class="stat-label">${t().capacity}</div></div><div><div class="stat-number">${x.id==="bucovina"?Math.max(0,adminData.capacity-adminData.confirmed):20}</div><div class="stat-label">${t().seats}</div></div></div><p class="transparency-note">${t().note}</p><button class="pill-button primary full" id="detailBook">${t().book}</button></section>
+ <section class="detail-section"><h2>${t().gallery}</h2><div class="gallery">${x.gallery.map((src,i)=>`<img src="${src}" alt="${x.name[lang]} — ${i+1}" loading="lazy">`).join("")}</div></section>
+ <section class="detail-section"><h2>${t().schedule}</h2>${t().day.map((name,i)=>`<details class="accordion"><summary>ZIUA ${i+1} — ${name}</summary><div class="accordion-content">${t().detailPending}</div></details>`).join("")}</section>
+ <section class="info-card"><h3>${t().accom}</h3><p>${t().accomInfo}</p></section><section class="info-card"><h3>${t().included}</h3><p>${t().includedInfo}</p></section><section class="info-card"><h3>${t().excluded}</h3><p>${t().excludedInfo}</p></section>
+ <section class="detail-section"><h2>${t().flights}</h2><div class="info-card"><span class="status">${t().pending}</span><h3>✈ ${t().out}</h3><div class="flight-time">— — : — —</div><p>${t().flightInfo}</p><hr><span class="status">${t().pending}</span><h3>✈ ${t().back}</h3><div class="flight-time">— — : — —</div><p>${t().returnInfo}</p></div></section>
+ <section class="detail-section"><h2>${t().docs}</h2><div class="info-card"><span class="status">${t().verify}</span><p>${t().visaInfo}</p></div></section>
+ <button class="pill-button primary full" id="detailBookBottom">${t().book}</button>`;
+ $("#detailBook").addEventListener("click",openBooking);
+ $("#detailBookBottom").addEventListener("click",openBooking);
+}
+
+function showPage(name){
+ ["home","detail","booking","about","contact"].forEach(p=>$("#"+p+"Page").hidden=p!==name);
+ document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",(name==="home"&&b.dataset.page==="home")||(name===b.dataset.page)));
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function openTrip(id){selectedTrip=id;renderDetail();showPage("detail")}
+function openBooking(){updateBookingSummary();$("#bookingFeedback").hidden=true;showPage("booking")}
+function updateBookingSummary(){
+ const x=getTrip();
+ $("#bookingTotal").textContent=money(x.price);
+ $("#bookingAdvance").textContent=money(x.advance);
+ $("#bookingBalance").textContent=money(x.price-x.advance);
+}
+
+function renderStaticPage(which){
+ if(which==="about"){
+  $("#aboutPage").querySelector("h1").textContent=t().aboutTitle;
+  $("#aboutPage").querySelector(".lead").textContent=t().aboutText;
+  $("#aboutPage").querySelector("button").textContent=t().seeTrips||t().navTrips+" ↗";
+ }else{
+  $("#contactPage").querySelector("h1").textContent=t().contactTitle;
+  $("#contactPage").querySelector(".small-note").textContent=t().contactNote;
+ }
+}
+
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLanguage(b.dataset.lang)));
+
+$("#themeToggle").addEventListener("click",()=>{
+ theme=theme==="dark"?"warm":"dark";
+ document.documentElement.dataset.theme=theme==="warm"?"warm":"";
+ document.querySelector('meta[name="theme-color"]').content=theme==="warm"?"#f4efe5":"#080808";
+});
+
+$("#monthFilter").addEventListener("change",renderCards);
+$("#showAllTrips").addEventListener("click",()=>{$("#monthFilter").value="all";renderCards()});
+$("#backToTrips").addEventListener("click",()=>showPage("home"));
+$("#backToDetail").addEventListener("click",()=>showPage("detail"));
+
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>{
+ const p=b.dataset.page;
+ if(p==="about"||p==="contact")renderStaticPage(p);
+ showPage(p);
+}));
+
+document.querySelectorAll("[data-scroll-trips]").forEach(b=>b.addEventListener("click",()=>{
+ showPage("home");
+ setTimeout(()=>$("#tripsAnchor").scrollIntoView({behavior:"smooth"}),100);
+}));
+
+emailjs.init({publicKey:"r2KMPkNg5nTUn94VP"});
+
+$("#bookingForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const form=e.currentTarget;
+ const button=form.querySelector('button[type="submit"]');
+ const feedback=$("#bookingFeedback");
+ const data=new FormData(form);
+ const trip=getTrip();
+ const people=Number(data.get("people"));
+ const citizenshipNames={md:"Republica Moldova",ro:"România",other:"Altă cetățenie"};
+ const templateParams={
+  trip:trip.name[lang],date:trip.date,name:data.get("fullName"),
+  phone:data.get("phone"),people:people,
+  citizenship:citizenshipNames[data.get("citizenship")],
+  payment:data.get("payment"),
+  total:money(trip.price*people),
+  deposit:money(trip.advance*people),
+  message:data.get("message")||"Fără mesaj"
+ };
+ button.disabled=true;
+ button.textContent="SE TRIMITE...";
+ try{
+  await emailjs.send("service_55c838n","template_alwjyte",templateParams);
+  feedback.textContent=lang==="RO"?"Solicitarea a fost trimisă cu succes! Te vom contacta pentru confirmare.":lang==="EN"?"Your request was sent successfully! We will contact you to confirm.":"Запрос успешно отправлен! Мы свяжемся с вами для подтверждения.";
+  feedback.hidden=false;
+  form.reset();
+  updateBookingSummary();
+ }catch(error){
+  console.error("EmailJS error:",error);
+  feedback.textContent=lang==="RO"?"Nu am putut trimite solicitarea. Te rugăm să încerci din nou.":lang==="EN"?"We couldn't send your request. Please try again.":"Не удалось отправить запрос. Попробуйте ещё раз.";
+  feedback.hidden=false;
+ }finally{
+  button.disabled=false;
+  button.textContent=t().sendRequest;
+ }
+});
+
+async function loadPersistentSettings(){
+ const {data,error}=await sb.from("trip_settings").select("*").eq("trip_id","bucovina").maybeSingle();
+ if(error){console.error("Supabase read error:",error);return;}
+ if(!data)return;
+ adminData={confirmed:data.confirmed,capacity:data.capacity,price:Number(data.price),advance:Number(data.advance)};
+ const trip=trips.find(x=>x.id==="bucovina");
+ trip.price=adminData.price;
+ trip.advance=adminData.advance;
+ renderCards();
+ if(!$("#detailPage").hidden)renderDetail();
+}
+
+function showAdminState(ok){
+ $("#adminLogin").hidden=ok;
+ $("#adminEditor").hidden=!ok;
+ $("#adminLogout").hidden=!ok;
+}
+
+async function checkAdminSession(){
+ const {data}=await sb.auth.getSession();
+ adminSession=data.session;
+ const allowed=!!adminSession&&adminSession.user.email===ADMIN_EMAIL;
+ if(adminSession&&!allowed){
+  await sb.auth.signOut();
+  adminSession=null;
+ }
+ showAdminState(allowed);
+ if(allowed)await loadPersistentSettings();
+}
+
+$("#adminToggle").addEventListener("click",async()=>{
+ $("#adminPanel").hidden=!$("#adminPanel").hidden;
+ if(!$("#adminPanel").hidden)await checkAdminSession();
+});
+
+$("#adminLoginButton").addEventListener("click",async()=>{
+ const email=$("#adminEmail").value.trim().toLowerCase();
+ const password=$("#adminPassword").value;
+ if(email!==ADMIN_EMAIL){
+  $("#adminFeedback").textContent="Acces permis doar administratorului.";
+  return;
+ }
+ const {error}=await sb.auth.signInWithPassword({email,password});
+ if(error){
+  $("#adminFeedback").textContent="Autentificare nereușită. Verifică datele contului.";
+  return;
+ }
+ $("#adminFeedback").textContent="Autentificare reușită.";
+ await checkAdminSession();
+});
+
+$("#adminLogout").addEventListener("click",async()=>{
+ await sb.auth.signOut();
+ adminSession=null;
+ showAdminState(false);
+ $("#adminFeedback").textContent="Ai ieșit din cont.";
+});
+
+$("#saveAdmin").addEventListener("click",async()=>{
+ if(!adminSession||adminSession.user.email!==ADMIN_EMAIL){
+  $("#adminFeedback").textContent="Autentifică-te pentru a salva.";
+  return;
+ }
+ const next={
+  trip_id:"bucovina",
+  confirmed:Math.max(0,Number($("#adminConfirmed").value)||0),
+  capacity:Math.max(1,Number($("#adminCapacity").value)||1),
+  price:Math.max(0,Number($("#adminPrice").value)||0),
+  advance:Math.max(0,Number($("#adminAdvance").value)||0),
+  updated_at:new Date().toISOString()
+ };
+ const {error}=await sb.from("trip_settings").upsert(next,{onConflict:"trip_id"});
+ if(error){
+  console.error(error);
+  $("#adminFeedback").textContent="Salvarea a eșuat. Verifică configurarea bazei de date.";
+  return;
+ }
+ adminData={confirmed:next.confirmed,capacity:next.capacity,price:next.price,advance:next.advance};
+ const trip=trips.find(x=>x.id==="bucovina");
+ trip.price=next.price;
+ trip.advance=next.advance;
+ $("#adminFeedback").textContent="Modificările au fost salvate permanent.";
+ renderCards();
+ if(!$("#detailPage").hidden)renderDetail();
+});
+
+sb.auth.onAuthStateChange((_event,session)=>{
+ adminSession=session;
+ showAdminState(!!session&&session.user.email===ADMIN_EMAIL);
+});
+
+buildMonthOptions();
+setLanguage("RO");
+renderCards();
+renderStaticPage("about");
+renderStaticPage("contact");
+loadPersistentSettings();
+checkAdminSession();
 
