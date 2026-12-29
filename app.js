@@ -1,498 +1,135 @@
 const trips = [
- {id:"bukovel",
-month:0,
-name:{RO:"Bukovel",
-EN:"Bukovel",
-RU:"Буковель"},
-country:{RO:"UCRAINA",
-EN:"UKRAINE",
-RU:"УКРАИНА"},
-date:"27–31.01.2027",
-duration:{RO:"5 ZILE",
-EN:"5 DAYS",
-RU:"5 ДНЕЙ"},
-price:450,
-advance:100,
-desc:{RO:"Cinci zile de iarnă în Carpați, cu trei zile pe pârtie, cazare la vilă și relaxare la spa.",
-EN:"Five winter days in the Carpathians, with three days on the slopes, villa accommodation and spa time.",
-RU:"Пять зимних дней в Карпатах: три дня на склонах, проживание на вилле и отдых в спа."},
-image:"assets/bukovel-pexels-01.webp",
-detailImage:"assets/bukovel-pexels-02.webp",
-gallery:["assets/bukovel-pexels-01.webp",
-"assets/bukovel-pexels-02.webp",
-"assets/bukovel-pexels-03.webp",
-"assets/bukovel-pexels-04.webp",
-"assets/bukovel-pexels-05.webp",
-"assets/bukovel-pexels-06.webp",
-"assets/bukovel-pexels-07.webp"],
-cardPhotos:["assets/bukovel-pexels-01.webp",
-"assets/bukovel-pexels-02.webp",
-"assets/bukovel-pexels-03.webp",
-"assets/bukovel-pexels-04.webp",
-"assets/bukovel-pexels-05.webp",
-"assets/bukovel-pexels-06.webp",
-"assets/bukovel-pexels-07.webp"],
-accommodationPhotos:["assets/bukovel-villa-exterior.webp",
-"assets/bukovel-villa-balcony.webp",
-"assets/bukovel-bedroom-double.webp",
-"assets/bukovel-bedroom-twin.webp",
-"assets/bukovel-bathroom.webp"],
-schedule:[{RO:"Plecare din Chișinău la 04:30. Sosire în zona Iaremce între 13:00 și 14:00, pauză de masă și plimbare. Continuăm spre cazare.",
-EN:"Departure from Chișinău at 04:30. Arrival in the Yaremche area between 13:00 and 14:00, lunch break and a walk. Continue to the accommodation.",
-RU:"Выезд из Кишинёва в 04:30. Прибытие в район Яремче между 13:00 и 14:00, обед и прогулка. Затем переезд к месту проживания."},
-{RO:"Zi de schi: plecare spre pârtie la 09:00. Schi și timp liber până aproximativ la 16:00–17:00.",
-EN:"Ski day: departure for the slopes at 09:00. Skiing and free time until approximately 16:00–17:00.",
-RU:"День катания: выезд к склонам в 09:00. Катание и свободное время примерно до 16:00–17:00."},
-{RO:"Zi de schi și relaxare: pârtie de la 09:00 până spre 16:00–17:00. În program: VODA Club (spa și saună) sau Mavka Aquapark.",
-EN:"Ski and relaxation day: slopes from 09:00 until around 16:00–17:00. Planned: VODA Club (spa and sauna) or Mavka Aquapark.",
-RU:"Катание и отдых: склоны с 09:00 примерно до 16:00–17:00. По программе — VODA Club (спа и сауна) или Mavka Aquapark."},
-{RO:"A treia zi de schi: plecare la 09:00, pârtie până aproximativ la 16:00–17:00.",
-EN:"Third ski day: departure at 09:00, slopes until approximately 16:00–17:00.",
-RU:"Третий день катания: выезд в 09:00, катание примерно до 16:00–17:00."},
-{RO:"Mic dejun la vilă la 08:00. Plecare spre Chișinău la 09:30.",
-EN:"Breakfast at the villa at 08:00. Departure for Chișinău at 09:30.",
-RU:"Завтрак на вилле в 08:00. Выезд в Кишинёв в 09:30."}],
-included:{RO:["Cazare la vilă",
-"Transport dus–întors cu două mașini, combustibil și parcări incluse",
-"Mic dejun la vilă",
-"Intrare la VODA Club sau Mavka Aquapark"],
-EN:["Villa accommodation",
-"Round-trip transport in two cars, including fuel and parking",
-"Breakfast at the villa",
-"Entry to VODA Club or Mavka Aquapark"],
-RU:["Проживание на вилле",
-"Транспорт туда и обратно на двух автомобилях, включая топливо и парковки",
-"Завтрак на вилле",
-"Вход в VODA Club или Mavka Aquapark"]},
-excluded:{RO:["Skipass și închirierea echipamentului de schi — aproximativ 200 € pentru 3 zile (costul trebuie confirmat în funcție de opțiune)",
-"Intrarea la Hutsul Land (parc etnografic cu mini-zoo) — aproximativ 8 €",
-"Mesele care nu sunt menționate ca incluse și cheltuielile personale"],
-EN:["Ski pass and ski equipment rental — approximately €200 for 3 days (final cost depends on the selected option)",
-"Entry to Hutsul Land (ethnographic park with a mini-zoo) — approximately €8",
-"Meals not listed as included and personal expenses"],
-RU:["Ски-пасс и аренда горнолыжного снаряжения — около 200 € за 3 дня (итоговая стоимость зависит от выбранного варианта)",
-"Вход в Hutsul Land (этнографический парк с мини-зоопарком) — около 8 €",
-"Питание, не указанное среди включённых услуг, и личные расходы"]},
-accommodation:{RO:["Vilă tip cottage, într-un complex montan",
-"3 dormitoare",
-"Capacitate: 6 adulți și 2 copii",
-"Suprafață: 96 m²",
-"Living cu bucătărie",
-"2 băi",
-"2 terase",
-"Wi-Fi și televizor",
-"Bucătărie utilată: plită, mini-frigider, mașină de spălat vase, cuptor cu microunde, fierbător și veselă",
-"Uscător de păr, cosmetice, prosoape, dulapuri și seif"],
-EN:["Cottage-style villa in a mountain complex",
-"3 bedrooms",
-"Capacity: 6 adults and 2 children",
-"Area: 96 m²",
-"Living room with kitchen",
-"2 bathrooms",
-"2 terraces",
-"Wi-Fi and TV",
-"Equipped kitchen: hob, mini-fridge, dishwasher, microwave, kettle and tableware",
-"Hair dryer, toiletries, towels, wardrobes and safe"],
-RU:["Вилла-коттедж в горном комплексе",
-"3 спальни",
-"Вместимость: 6 взрослых и 2 детей",
-"Площадь: 96 м²",
-"Гостиная с кухней",
-"2 ванные комнаты",
-"2 террасы",
-"Wi-Fi и телевизор",
-"Оборудованная кухня: варочная панель, мини-холодильник, посудомоечная машина, микроволновка, чайник и посуда",
-"Фен, косметические принадлежности, полотенца, шкафы и сейф"]}},
+ {id:"bukovel",month:0,name:{RO:"Bukovel",EN:"Bukovel",RU:"Буковель"},country:{RO:"UCRAINA",EN:"UKRAINE",RU:"УКРАИНА"},date:"27–31.01.2027",duration:{RO:"5 ZILE",EN:"5 DAYS",RU:"5 ДНЕЙ"},price:450,advance:100,desc:{RO:"Cinci zile de iarnă în Carpați, cu trei zile pe pârtie, cazare la vilă și relaxare la spa.",EN:"Five winter days in the Carpathians, with three days on the slopes, villa accommodation and spa time.",RU:"Пять зимних дней в Карпатах: три дня на склонах, проживание на вилле и отдых в спа."},image:"assets/bukovel-pexels-01.webp",detailImage:"assets/bukovel-pexels-02.webp",gallery:["assets/bukovel-pexels-01.webp","assets/bukovel-pexels-02.webp","assets/bukovel-pexels-03.webp","assets/bukovel-pexels-04.webp","assets/bukovel-pexels-05.webp","assets/bukovel-pexels-06.webp","assets/bukovel-pexels-07.webp"],cardPhotos:["assets/bukovel-pexels-01.webp","assets/bukovel-pexels-02.webp","assets/bukovel-pexels-03.webp","assets/bukovel-pexels-04.webp","assets/bukovel-pexels-05.webp","assets/bukovel-pexels-06.webp","assets/bukovel-pexels-07.webp"],accommodationPhotos:["assets/bukovel-villa-exterior.webp","assets/bukovel-villa-balcony.webp","assets/bukovel-bedroom-double.webp","assets/bukovel-bedroom-twin.webp","assets/bukovel-bathroom.webp"],schedule:[{RO:"Plecare din Chișinău la 04:30. Sosire în zona Iaremce între 13:00 și 14:00, pauză de masă și plimbare. Continuăm spre cazare.",EN:"Departure from Chișinău at 04:30. Arrival in the Yaremche area between 13:00 and 14:00, lunch break and a walk. Continue to the accommodation.",RU:"Выезд из Кишинёва в 04:30. Прибытие в район Яремче между 13:00 и 14:00, обед и прогулка. Затем переезд к месту проживания."},{RO:"Zi de schi: plecare spre pârtie la 09:00. Schi și timp liber până aproximativ la 16:00–17:00.",EN:"Ski day: departure for the slopes at 09:00. Skiing and free time until approximately 16:00–17:00.",RU:"День катания: выезд к склонам в 09:00. Катание и свободное время примерно до 16:00–17:00."},{RO:"Zi de schi și relaxare: pârtie de la 09:00 până spre 16:00–17:00. În program: VODA Club (spa și saună) sau Mavka Aquapark.",EN:"Ski and relaxation day: slopes from 09:00 until around 16:00–17:00. Planned: VODA Club (spa and sauna) or Mavka Aquapark.",RU:"Катание и отдых: склоны с 09:00 примерно до 16:00–17:00. По программе — VODA Club (спа и сауна) или Mavka Aquapark."},{RO:"A treia zi de schi: plecare la 09:00, pârtie până aproximativ la 16:00–17:00.",EN:"Third ski day: departure at 09:00, slopes until approximately 16:00–17:00.",RU:"Третий день катания: выезд в 09:00, катание примерно до 16:00–17:00."},{RO:"Mic dejun la vilă la 08:00. Plecare spre Chișinău la 09:30.",EN:"Breakfast at the villa at 08:00. Departure for Chișinău at 09:30.",RU:"Завтрак на вилле в 08:00. Выезд в Кишинёв в 09:30."}],included:{RO:["Cazare la vilă","Transport dus–întors cu două mașini, combustibil și parcări incluse","Mic dejun la vilă","Intrare la VODA Club sau Mavka Aquapark"],EN:["Villa accommodation","Round-trip transport in two cars, including fuel and parking","Breakfast at the villa","Entry to VODA Club or Mavka Aquapark"],RU:["Проживание на вилле","Транспорт туда и обратно на двух автомобилях, включая топливо и парковки","Завтрак на вилле","Вход в VODA Club или Mavka Aquapark"]},excluded:{RO:["Skipass și închirierea echipamentului de schi — aproximativ 200 € pentru 3 zile (costul trebuie confirmat în funcție de opțiune)","Intrarea la Hutsul Land (parc etnografic cu mini-zoo) — aproximativ 8 €","Mesele care nu sunt menționate ca incluse și cheltuielile personale"],EN:["Ski pass and ski equipment rental — approximately €200 for 3 days (final cost depends on the selected option)","Entry to Hutsul Land (ethnographic park with a mini-zoo) — approximately €8","Meals not listed as included and personal expenses"],RU:["Ски-пасс и аренда горнолыжного снаряжения — около 200 € за 3 дня (итоговая стоимость зависит от выбранного варианта)","Вход в Hutsul Land (этнографический парк с мини-зоопарком) — около 8 €","Питание, не указанное среди включённых услуг, и личные расходы"]},accommodation:{RO:["Vilă tip cottage, într-un complex montan","3 dormitoare","Capacitate: 6 adulți și 2 copii","Suprafață: 96 m²","Living cu bucătărie","2 băi","2 terase","Wi-Fi și televizor","Bucătărie utilată: plită, mini-frigider, mașină de spălat vase, cuptor cu microunde, fierbător și veselă","Uscător de păr, cosmetice, prosoape, dulapuri și seif"],EN:["Cottage-style villa in a mountain complex","3 bedrooms","Capacity: 6 adults and 2 children","Area: 96 m²","Living room with kitchen","2 bathrooms","2 terraces","Wi-Fi and TV","Equipped kitchen: hob, mini-fridge, dishwasher, microwave, kettle and tableware","Hair dryer, toiletries, towels, wardrobes and safe"],RU:["Вилла-коттедж в горном комплексе","3 спальни","Вместимость: 6 взрослых и 2 детей","Площадь: 96 м²","Гостиная с кухней","2 ванные комнаты","2 террасы","Wi-Fi и телевизор","Оборудованная кухня: варочная панель, мини-холодильник, посудомоечная машина, микроволновка, чайник и посуда","Фен, косметические принадлежности, полотенца, шкафы и сейф"]}},
 
- {id:"andorra",
-month:1,
-name:{RO:"Andorra",
-EN:"Andorra",
-RU:"Андорра"},
-country:{RO:"ANDORRA",
-EN:"ANDORRA",
-RU:"АНДОРРА"},
-date:"1–5.02.2027",
-duration:{RO:"5 ZILE / 4 NOPȚI",
-EN:"5 DAYS / 4 NIGHTS",
-RU:"5 ДНЕЙ / 4 НОЧИ"},
-price:900,
-advance:300,
-capacity:10,
-desc:{RO:"Ski trip în inima Pirineilor, cu zbor dus-întors, transferuri de la aeroport și o seară la Spa Caldea.",
-EN:"A ski escape in the heart of the Pyrenees, including return flights, airport transfers and an evening at Caldea Spa.",
-RU:"Лыжное путешествие в сердце Пиренеев: перелёт туда-обратно, трансферы из аэропорта и вечер в Caldea Spa."},
-image:"assets/andorra-ski-panorama.webp",
-detailImage:"assets/andorra-ski-panorama.webp",
-gallery:["assets/andorra-ski-village.webp",
-"assets/andorra-ski-lift.webp",
-"assets/andorra-ski-slope.webp",
-"assets/andorra-ski-snowboard.webp",
-"assets/andorra-ski-cafe.webp",
-"assets/andorra-pas-de-la-casa-street.webp"],
-accommodationImages:["assets/andorra-apartment-living.webp",
-"assets/andorra-hotel-double-room.webp",
-"assets/andorra-hotel-bedroom.webp",
-"assets/andorra-hotel-bathroom.webp",
-"assets/andorra-hotel-lounge.webp",
-"assets/andorra-hotel-reception.webp",
-"assets/andorra-hotel-room.webp"]},
+ {id:"andorra",month:1,name:{RO:"Andorra",EN:"Andorra",RU:"Андорра"},country:{RO:"ANDORRA",EN:"ANDORRA",RU:"АНДОРРА"},date:"1–5.02.2027",duration:{RO:"5 ZILE / 4 NOPȚI",EN:"5 DAYS / 4 NIGHTS",RU:"5 ДНЕЙ / 4 НОЧИ"},price:900,advance:300,capacity:10,desc:{RO:"Ski trip în inima Pirineilor, cu zbor dus-întors, transferuri de la aeroport și o seară la Spa Caldea.",EN:"A ski escape in the heart of the Pyrenees, including return flights, airport transfers and an evening at Caldea Spa.",RU:"Лыжное путешествие в сердце Пиренеев: перелёт туда-обратно, трансферы из аэропорта и вечер в Caldea Spa."},image:"assets/andorra-ski-panorama.webp",detailImage:"assets/andorra-ski-panorama.webp",gallery:["assets/andorra-ski-village.webp","assets/andorra-ski-lift.webp","assets/andorra-ski-slope.webp","assets/andorra-ski-snowboard.webp","assets/andorra-ski-cafe.webp","assets/andorra-pas-de-la-casa-street.webp"],accommodationImages:["assets/andorra-apartment-living.webp","assets/andorra-hotel-double-room.webp","assets/andorra-hotel-bedroom.webp","assets/andorra-hotel-bathroom.webp","assets/andorra-hotel-lounge.webp","assets/andorra-hotel-reception.webp","assets/andorra-hotel-room.webp"]},
 
- {id:"istanbul",
-month:4,
-name:{RO:"Istanbul",
-EN:"Istanbul",
-RU:"Стамбул"},
-country:{RO:"TURCIA",
-EN:"TURKEY",
-RU:"ТУРЦИЯ"},
-date:"14–17.05.2027",
-duration:{RO:"4 ZILE",
-EN:"4 DAYS",
-RU:"4 ДНЯ"},
-price:390,
-advance:130,
-desc:{RO:"Un oraș între continente, istorie, gusturi și energie.",
-EN:"A city between continents, history, flavors and energy.",
-RU:"Город между континентами, история, вкусы и энергия."},
-image:"https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1400&q=85",
-gallery:["https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=900&q=85",
-"https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=900&q=85"]},
+ {
+  id:"morocco",
+  month:1,
+  name:{RO:"Maroc",EN:"Morocco",RU:"Марокко"},
+  country:{RO:"MAROC",EN:"MOROCCO",RU:"МАРОККО"},
+  date:"10–16.02.2027",
+  duration:{RO:"7 ZILE",EN:"7 DAYS",RU:"7 ДНЕЙ"},
+  price:900,
+  advance:450,
+  capacity:9,
+  priceAfter:1000,
+  priceBeforeDate:"2027-01-26",
+  desc:{
+   RO:"O experiență de 7 zile în Maroc: descoperim Marrakech, cascade spectaculoase, oceanul din Taghazout și deșertul Agafay, cu zbor cu balonul cu aer cald.",
+   EN:"A 7-day Moroccan experience: discover Marrakech, spectacular waterfalls, the ocean in Taghazout and the Agafay Desert, including a hot-air balloon flight.",
+   RU:"7 дней в Марокко: знакомство с Марракешем, впечатляющими водопадами, океаном в Тагазуте и пустыней Агафай, включая полёт на воздушном шаре."
+  },
+  image:"assets/morocco-marrakech-01.webp",
+  detailImage:"assets/morocco-marrakech-01.webp",
+  cardPhotos:[
+   "assets/morocco-marrakech-01.webp",
+   "assets/morocco-medina-01.webp",
+   "assets/morocco-medina-02.webp",
+   "assets/morocco-berber-01.webp",
+   "assets/morocco-agafay-01.webp",
+   "assets/morocco-food-01.webp"
+  ],
+  gallery:[
+   "assets/morocco-medina-01.webp",
+   "assets/morocco-medina-02.webp",
+   "assets/morocco-berber-01.webp",
+   "assets/morocco-marrakech-01.webp",
+   "assets/morocco-food-01.webp",
+   "assets/morocco-room-extra.webp"
+  ],
+  riadImages:[
+   "assets/morocco-riad-01.webp",
+   "assets/morocco-riad-02.webp",
+   "assets/morocco-riad-03.webp",
+   "assets/morocco-riad-04.webp",
+   "assets/morocco-riad-05.webp"
+  ],
+  campImages:[
+   "assets/morocco-agafay-01.webp",
+   "assets/morocco-agafay-02.webp",
+   "assets/morocco-agafay-03.webp",
+   "assets/morocco-agafay-04.webp",
+   "assets/morocco-agafay-05.webp",
+   "assets/morocco-agafay-06.webp"
+  ],
+  extraAccommodationImage:"assets/morocco-room-extra.webp",
+  schedule:[
+   {
+    RO:"Zbor din Chișinău cu escală la București, apoi zbor spre Marrakech. După aterizare, transfer și cazare la riad. Seara luăm cina în oraș și descoperim puțin din atmosfera Marrakechului de noapte. Mesele sunt pe cont propriu.",
+    EN:"Flight from Chișinău via Bucharest to Marrakech. After landing, transfer and check-in at the riad. In the evening, we have dinner in the city and get our first taste of Marrakech at night. Meals are at your own expense.",
+    RU:"Перелёт из Кишинёва через Бухарест в Марракеш. После прилёта — трансфер и заселение в риад. Вечером ужинаем в городе и знакомимся с ночной атмосферой Марракеша. Питание оплачивается самостоятельно."
+   },
+   {
+    RO:"O zi liniștită de explorare a Marrakechului. Descoperim cultura locală, piețele tradiționale, străzile colorate și celebrul Jardin Majorelle, precum și alte locuri reprezentative ale orașului.",
+    EN:"A relaxed day exploring Marrakech. Discover the local culture, traditional markets, colorful streets, the famous Jardin Majorelle and other highlights of the city.",
+    RU:"Спокойный день знакомства с Марракешем. Откроем для себя местную культуру, традиционные рынки, красочные улицы, знаменитый Jardin Majorelle и другие интересные места города."
+   },
+   {
+    RO:"Excursie de o zi întreagă la Cascadele Ouzoud — una dintre cele mai spectaculoase atracții naturale ale Marocului. Seara revenim în Marrakech și luăm cina în oraș.",
+    EN:"A full-day excursion to the Ouzoud Waterfalls, one of Morocco's most spectacular natural attractions. In the evening, we return to Marrakech for dinner in the city.",
+    RU:"Экскурсия на целый день к водопадам Узуд — одной из самых впечатляющих природных достопримечательностей Марокко. Вечером возвращаемся в Марракеш и ужинаем в городе."
+   },
+   {
+    RO:"Pornim spre Taghazout, un oraș de coastă cunoscut pentru ocean, plaje și atmosfera de surfing. Ne bucurăm de timp liber la ocean, apoi revenim seara în Marrakech.",
+    EN:"We head to Taghazout, a coastal town known for its ocean, beaches and surf atmosphere. Enjoy some free time by the ocean before returning to Marrakech in the evening.",
+    RU:"Отправляемся в Тагазут — прибрежный город, известный океаном, пляжами и атмосферой сёрфинга. Отдыхаем у океана, а вечером возвращаемся в Марракеш."
+   },
+   {
+    RO:"Dimineața devreme, aproximativ între 05:00 și 06:00, avem parte de zborul cu balonul cu aer cald. În jurul orelor 12:00–13:00 pornim spre deșertul Agafay, unde vom petrece o noapte în corturile Luxury Camp Kalyptos.",
+    EN:"Early in the morning, around 05:00–06:00, enjoy a hot-air balloon flight. Around 12:00–13:00, we head to the Agafay Desert, where we spend one night in the tents at Luxury Camp Kalyptos.",
+    RU:"Рано утром, примерно с 05:00 до 06:00, нас ждёт полёт на воздушном шаре. Около 12:00–13:00 отправляемся в пустыню Агафай, где проведём одну ночь в шатрах Luxury Camp Kalyptos."
+   },
+   {
+    RO:"După întoarcerea din Agafay, avem o zi liberă. La alegere, participanții pot merge împreună cu ghidul într-o excursie opțională la Casablanca sau pot rămâne în Marrakech pentru plimbări, explorarea orașului și cumpărături de suveniruri.",
+    EN:"After returning from Agafay, enjoy a free day. Participants can choose an optional guided excursion to Casablanca or stay in Marrakech for walks, sightseeing and souvenir shopping.",
+    RU:"После возвращения из Агафая — свободный день. По желанию участники могут отправиться с гидом на дополнительную экскурсию в Касабланку или остаться в Марракеше, прогуляться по городу и купить сувениры."
+   },
+   {
+    RO:"Zbor de întoarcere spre Chișinău, cu escale la Milano. Sosirea în Milano este pe aeroportul Bergamo, iar zborul spre Chișinău pleacă de pe aeroportul Malpensa.",
+    EN:"Return flight to Chișinău via Milan. Arrival in Milan is at Bergamo Airport, while the flight to Chișinău departs from Malpensa Airport.",
+    RU:"Обратный перелёт в Кишинёв через Милан. Прилёт в Милан осуществляется в аэропорт Бергамо, а рейс в Кишинёв отправляется из аэропорта Мальпенса."
+   }
+  ]
+ },
 
- {id:"crete",
-month:7,
-name:{RO:"Creta",
-EN:"Crete",
-RU:"Крит"},
-country:{RO:"GRECIA",
-EN:"GREECE",
-RU:"ГРЕЦИЯ"},
-date:"08–14.08.2027",
-duration:{RO:"7 ZILE",
-EN:"7 DAYS",
-RU:"7 ДНЕЙ"},
-price:690,
-advance:200,
-desc:{RO:"Zile de vară, golfuri mediteraneene și sate pitorești.",
-EN:"Summer days, Mediterranean bays and picturesque villages.",
-RU:"Летние дни, средиземноморские бухты и живописные деревни."},
-image:"https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1400&q=85",
-gallery:["https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&q=85",
-"https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=900&q=85"]},
-
- {id:"dolomiti",
-month:9,
-name:{RO:"Dolomiți",
-EN:"Dolomites",
-RU:"Доломиты"},
-country:{RO:"ITALIA",
-EN:"ITALY",
-RU:"ИТАЛИЯ"},
-date:"09–13.10.2027",
-duration:{RO:"5 ZILE",
-EN:"5 DAYS",
-RU:"5 ДНЕЙ"},
-price:570,
-advance:190,
-desc:{RO:"Munți spectaculoși, trasee panoramice și sate alpine.",
-EN:"Spectacular mountains, panoramic trails and alpine villages.",
-RU:"Величественные горы, панорамные маршруты и альпийские деревни."},
-image:"https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1400&q=85",
-gallery:["https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85",
-"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85"]}
+ {id:"crete",month:7,name:{RO:"Creta",EN:"Crete",RU:"Крит"},country:{RO:"GRECIA",EN:"GREECE",RU:"ГРЕЦИЯ"},date:"08–14.08.2027",duration:{RO:"7 ZILE",EN:"7 DAYS",RU:"7 ДНЕЙ"},price:690,advance:200,desc:{RO:"Zile de vară, golfuri mediteraneene și sate pitorești.",EN:"Summer days, Mediterranean bays and picturesque villages.",RU:"Летние дни, средиземноморские бухты и живописные деревни."},image:"https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1400&q=85",gallery:["https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=900&q=85"]},
+ {id:"dolomiti",month:9,name:{RO:"Dolomiți",EN:"Dolomites",RU:"Доломиты"},country:{RO:"ITALIA",EN:"ITALY",RU:"ИТАЛИЯ"},date:"09–13.10.2027",duration:{RO:"5 ZILE",EN:"5 DAYS",RU:"5 ДНЕЙ"},price:570,advance:190,desc:{RO:"Munți spectaculoși, trasee panoramice și sate alpine.",EN:"Spectacular mountains, panoramic trails and alpine villages.",RU:"Величественные горы, панорамные маршруты и альпийские деревни."},image:"https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1400&q=85",gallery:["https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85"]}
 ];
 
-const months={RO:["Ianuarie",
-"Februarie",
-"Martie",
-"Aprilie",
-"Mai",
-"Iunie",
-"Iulie",
-"August",
-"Septembrie",
-"Octombrie",
-"Noiembrie",
-"Decembrie"],
-EN:["January",
-"February",
-"March",
-"April",
-"May",
-"June",
-"July",
-"August",
-"September",
-"October",
-"November",
-"December"],
-RU:["Январь",
-"Февраль",
-"Март",
-"Апрель",
-"Май",
-"Июнь",
-"Июль",
-"Август",
-"Сентябрь",
-"Октябрь",
-"Ноябрь",
-"Декабрь"]};
+
+// Morocco price: 900 € until 25 January 2027; 1,000 € from 26 January 2027.
+{
+ const moroccoTrip=trips.find(trip=>trip.id==="morocco");
+ if(moroccoTrip){
+  const priceChangeDate=new Date(2027,0,26,0,0,0,0);
+  if(new Date()>=priceChangeDate)moroccoTrip.price=moroccoTrip.priceAfter;
+ }
+}
+
+const months={RO:["Ianuarie","Februarie","Martie","Aprilie","Mai","Iunie","Iulie","August","Septembrie","Octombrie","Noiembrie","Decembrie"],EN:["January","February","March","April","May","June","July","August","September","October","November","December"],RU:["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"]};
 
 const dict={
-RO:{navHome:"ACASĂ",
-navTrips:"CĂLĂTORII",
-navAbout:"DESPRE",
-navContact:"CONTACT",
-future:"EXPERIENȚE VIITOARE",
-hero:"Găsește următoarea călătorie.",
-heroSub:"Alege luna sau explorează toate călătoriile disponibile.",
-monthLabel:"Selectează luna",
-allTrips:"Toate călătoriile",
-availableTrips:"Călătorii disponibile",
-reserve:"REZERVARE",
-advanceShort:"Avans",
-seeAll:"VEZI TOATE CĂLĂTORIILE ↗",
-empty:"Nu sunt călătorii disponibile în această lună.",
-aboutTitle:"Mai mult decât o călătorie.",
-aboutText:"Experiențe create pentru oameni care vor să descopere locuri, să cunoască oameni și să adune amintiri autentice.",
-readAbout:"DESPRE NOI ↗",
-bookingTitle:"Solicită rezervarea",
-backTrip:"ÎNAPOI LA CĂLĂTORIE",
-fullName:"Nume și prenume",
-phone:"Telefon / WhatsApp",
-people:"Număr de persoane",
-citizenship:"Cetățenie / pașaport",
-otherCitizenship:"Altă cetățenie",
-message:"Mesaj pentru organizator",
-paymentMethod:"Metoda de plată",
-cash:"Cash",
-bank:"Transfer bancar",
-paymentSummary:"REZUMATUL PLĂȚII",
-totalPerPerson:"Preț total / persoană",
-depositDue:"Avans de achitat",
-balanceDue:"Rest de plată",
-depositNote:"Avansul se achită după confirmarea rezervării. Organizatorul va transmite instrucțiunile de plată.",
-sendRequest:"TRIMITE SOLICITAREA ↗",
-demoNotice:"Machetă demonstrativă: rezervările și plățile nu sunt reale.",
-contactTitle:"Hai să planificăm următoarea experiență.",
-contactNote:"Datele oficiale de contact vor fi adăugate înainte de lansare. Sunt posibile și întâlniri în persoană.",
-admin:"ADMINISTRARE ↗",
-adminTitle:"Administrare demonstrativă",
-adminDemo:"Aceste modificări sunt locale, doar pentru această demonstrație.",
-confirmed:"Participanți confirmați",
-capacity:"Capacitate grup",
-price:"Preț (€)",
-advance:"Avans (€)",
-save:"SALVEAZĂ ÎN DEMO",
-group:"Informații despre grup",
-seats:"Locuri disponibile",
-note:"Afișăm doar rezervările confirmate de organizator.",
-gallery:"Galerie foto",
-schedule:"Program pe zile",
-accom:"Cazare",
-included:"Ce este inclus",
-excluded:"Ce nu este inclus",
-flights:"Informații despre zboruri",
-out:"Zbor dus",
-back:"Zbor retur",
-pending:"De confirmat",
-docs:"Viză și documente de călătorie",
-verify:"Verificare necesară",
-book:"SOLICITĂ REZERVAREA ↗",
-day:["Sosire și cazare",
-"Activități și experiențe",
-"Mic dejun și întoarcere"],
-adminSaved:"Modificările demonstrative au fost actualizate.",
-requestDemo:"Aceasta este o demonstrație. Solicitarea nu a fost transmisă.",
-flightInfo:"Aeroport de plecare → Aeroport de sosire. Companie, număr zbor, terminal și bagaje: de confirmat.",
-returnInfo:"Detaliile zborului retur vor fi confirmate.",
-visaInfo:"Cerințele depind de cetățenie și pașaport. Verifică viza, tranzitul, valabilitatea pașaportului și asigurarea din surse oficiale.",
-accomInfo:"Numele unității, adresa, tipul camerei și facilitățile vor fi publicate după confirmarea furnizorului.",
-includedInfo:"Serviciile incluse vor fi completate și confirmate înainte de publicarea ofertei.",
-excludedInfo:"Serviciile neincluse și cheltuielile personale vor fi precizate în oferta finală.",
-detailPending:"Programul și orele exacte vor fi confirmate de organizator."},
-
-EN:{navHome:"HOME",
-navTrips:"TRIPS",
-navAbout:"ABOUT",
-navContact:"CONTACT",
-future:"UPCOMING EXPERIENCES",
-hero:"Find your next journey.",
-heroSub:"Choose a month or explore all available trips.",
-monthLabel:"Select a month",
-allTrips:"All trips",
-availableTrips:"Available trips",
-reserve:"BOOK",
-advanceShort:"Deposit",
-seeAll:"VIEW ALL TRIPS ↗",
-empty:"There are no trips available this month.",
-aboutTitle:"More than a trip.",
-aboutText:"Experiences for people who want to discover places, meet people and collect authentic memories.",
-readAbout:"ABOUT US ↗",
-bookingTitle:"Request a booking",
-backTrip:"BACK TO TRIP",
-fullName:"Full name",
-phone:"Phone / WhatsApp",
-people:"Number of people",
-citizenship:"Citizenship / passport",
-otherCitizenship:"Other citizenship",
-message:"Message to the organizer",
-paymentMethod:"Payment method",
-cash:"Cash",
-bank:"Bank transfer",
-paymentSummary:"PAYMENT SUMMARY",
-totalPerPerson:"Total price / person",
-depositDue:"Deposit due",
-balanceDue:"Remaining balance",
-depositNote:"The deposit is paid after booking confirmation. The organizer will send payment instructions.",
-sendRequest:"SEND REQUEST ↗",
-demoNotice:"Demo only: bookings and payments are not real.",
-contactTitle:"Let's plan the next experience.",
-contactNote:"Official contact details will be added before launch. In-person meetings are also possible.",
-admin:"ADMINISTRATION ↗",
-adminTitle:"Demo administration",
-adminDemo:"These changes are local to this demonstration.",
-confirmed:"Confirmed participants",
-capacity:"Group capacity",
-price:"Price (€)",
-advance:"Deposit (€)",
-save:"SAVE DEMO CHANGES",
-group:"Group information",
-seats:"Available seats",
-note:"Only bookings confirmed by the organizer are counted.",
-gallery:"Photo gallery",
-schedule:"Day-by-day itinerary",
-accom:"Accommodation",
-included:"What's included",
-excluded:"What's not included",
-flights:"Flight information",
-out:"Outbound flight",
-back:"Return flight",
-pending:"To be confirmed",
-docs:"Visa & travel documents",
-verify:"Verification required",
-book:"REQUEST BOOKING ↗",
-day:["Arrival and check-in",
-"Activities and experiences",
-"Breakfast and return"],
-adminSaved:"Demo changes have been updated.",
-requestDemo:"This is a demo. Your request was not submitted.",
-flightInfo:"Departure airport → Arrival airport. Airline, flight number, terminal and baggage: to be confirmed.",
-returnInfo:"Return flight details will be confirmed.",
-visaInfo:"Requirements depend on citizenship and passport. Verify visa, transit, passport validity and insurance through official sources.",
-accomInfo:"Accommodation name, address, room type and facilities will be published after supplier confirmation.",
-includedInfo:"Included services will be confirmed before the offer is published.",
-excludedInfo:"Excluded services and personal expenses will be listed in the final offer.",
-detailPending:"The detailed schedule and exact times will be confirmed by the organizer."},
-
-RU:{navHome:"ГЛАВНАЯ",
-navTrips:"ПОЕЗДКИ",
-navAbout:"О НАС",
-navContact:"КОНТАКТЫ",
-future:"БУДУЩИЕ ПУТЕШЕСТВИЯ",
-hero:"Найди своё следующее путешествие.",
-heroSub:"Выбери месяц или посмотри все доступные поездки.",
-monthLabel:"Выбрать месяц",
-allTrips:"Все путешествия",
-availableTrips:"Доступные путешествия",
-reserve:"БРОНИРОВАНИЕ",
-advanceShort:"Аванс",
-seeAll:"СМОТРЕТЬ ВСЕ ПОЕЗДКИ ↗",
-empty:"В этом месяце поездок нет.",
-aboutTitle:"Больше, чем путешествие.",
-aboutText:"Впечатления для тех, кто хочет открывать новые места, знакомиться и создавать настоящие воспоминания.",
-readAbout:"О НАС ↗",
-bookingTitle:"Запросить бронирование",
-backTrip:"НАЗАД К ПОЕЗДКЕ",
-fullName:"Имя и фамилия",
-phone:"Телефон / WhatsApp",
-people:"Количество человек",
-citizenship:"Гражданство / паспорт",
-otherCitizenship:"Другое гражданство",
-message:"Сообщение организатору",
-paymentMethod:"Способ оплаты",
-cash:"Наличные",
-bank:"Банковский перевод",
-paymentSummary:"ИТОГО К ОПЛАТЕ",
-totalPerPerson:"Полная цена / человек",
-depositDue:"Предоплата",
-balanceDue:"Остаток к оплате",
-depositNote:"Предоплата вносится после подтверждения бронирования. Организатор отправит инструкции по оплате.",
-sendRequest:"ОТПРАВИТЬ ЗАПРОС ↗",
-demoNotice:"Демонстрация: бронирования и платежи не настоящие.",
-contactTitle:"Давайте спланируем новое путешествие.",
-contactNote:"Официальные контакты будут добавлены перед запуском. Возможны личные встречи.",
-admin:"УПРАВЛЕНИЕ ↗",
-adminTitle:"Демонстрационное управление",
-adminDemo:"Изменения действуют только в этой демонстрации.",
-confirmed:"Подтверждённые участники",
-capacity:"Вместимость группы",
-price:"Цена (€)",
-advance:"Предоплата (€)",
-save:"СОХРАНИТЬ ДЕМО",
-group:"Информация о группе",
-seats:"Свободные места",
-note:"Учитываются только бронирования, подтверждённые организатором.",
-gallery:"Фотогалерея",
-schedule:"Программа по дням",
-accom:"Проживание",
-included:"Что включено",
-excluded:"Что не включено",
-flights:"Информация о рейсах",
-out:"Перелёт туда",
-back:"Обратный перелёт",
-pending:"Уточняется",
-docs:"Виза и документы для поездки",
-verify:"Требуется проверка",
-book:"ЗАПРОСИТЬ БРОНИРОВАНИЕ ↗",
-day:["Прибытие и заселение",
-"Активности и впечатления",
-"Завтрак и возвращение"],
-adminSaved:"Демонстрационные изменения обновлены.",
-requestDemo:"Это демонстрация. Запрос не отправлен.",
-flightInfo:"Аэропорт отправления → аэропорт прибытия. Авиакомпания, номер рейса, терминал и багаж: уточняются.",
-returnInfo:"Детали обратного рейса будут подтверждены.",
-visaInfo:"Требования зависят от гражданства и паспорта. Проверьте визу, транзит, срок действия паспорта и страховку по официальным источникам.",
-accomInfo:"Название жилья, адрес, тип номера и удобства будут опубликованы после подтверждения поставщика.",
-includedInfo:"Включённые услуги будут подтверждены до публикации предложения.",
-excludedInfo:"Дополнительные услуги и личные расходы будут указаны в окончательном предложении.",
-detailPending:"Подробная программа и точное время будут подтверждены организатором."}
+RO:{navHome:"ACASĂ",navTrips:"CĂLĂTORII",navAbout:"DESPRE",navContact:"CONTACT",future:"EXPERIENȚE VIITOARE",hero:"Găsește următoarea călătorie.",heroSub:"Alege luna sau explorează toate călătoriile disponibile.",monthLabel:"Selectează luna",allTrips:"Toate călătoriile",availableTrips:"Călătorii disponibile",reserve:"REZERVARE",advanceShort:"Avans",seeAll:"VEZI TOATE CĂLĂTORIILE ↗",empty:"Nu sunt călătorii disponibile în această lună.",aboutTitle:"Mai mult decât o călătorie.",aboutText:"Experiențe create pentru oameni care vor să descopere locuri, să cunoască oameni și să adune amintiri autentice.",readAbout:"DESPRE NOI ↗",bookingTitle:"Solicită rezervarea",backTrip:"ÎNAPOI LA CĂLĂTORIE",fullName:"Nume și prenume",phone:"Telefon / WhatsApp",people:"Număr de persoane",citizenship:"Cetățenie / pașaport",otherCitizenship:"Altă cetățenie",message:"Mesaj pentru organizator",paymentMethod:"Metoda de plată",cash:"Cash",bank:"Transfer bancar",paymentSummary:"REZUMATUL PLĂȚII",totalPerPerson:"Preț total / persoană",depositDue:"Avans de achitat",balanceDue:"Rest de plată",depositNote:"Avansul se achită după confirmarea rezervării. Organizatorul va transmite instrucțiunile de plată.",sendRequest:"TRIMITE SOLICITAREA ↗",demoNotice:"Machetă demonstrativă: rezervările și plățile nu sunt reale.",contactTitle:"Hai să planificăm următoarea experiență.",contactNote:"Datele oficiale de contact vor fi adăugate înainte de lansare. Sunt posibile și întâlniri în persoană.",admin:"ADMINISTRARE ↗",adminTitle:"Administrare demonstrativă",adminDemo:"Aceste modificări sunt locale, doar pentru această demonstrație.",confirmed:"Participanți confirmați",capacity:"Capacitate grup",price:"Preț (€)",advance:"Avans (€)",save:"SALVEAZĂ ÎN DEMO",group:"Informații despre grup",seats:"Locuri disponibile",note:"Afișăm doar rezervările confirmate de organizator.",gallery:"Galerie foto",schedule:"Program pe zile",accom:"Cazare",included:"Ce este inclus",excluded:"Ce nu este inclus",flights:"Informații despre zboruri",out:"Zbor dus",back:"Zbor retur",pending:"De confirmat",docs:"Viză și documente de călătorie",verify:"Verificare necesară",book:"SOLICITĂ REZERVAREA ↗",day:["Sosire și cazare","Activități și experiențe","Mic dejun și întoarcere"],adminSaved:"Modificările demonstrative au fost actualizate.",requestDemo:"Aceasta este o demonstrație. Solicitarea nu a fost transmisă.",flightInfo:"Aeroport de plecare → Aeroport de sosire. Companie, număr zbor, terminal și bagaje: de confirmat.",returnInfo:"Detaliile zborului retur vor fi confirmate.",visaInfo:"Cerințele depind de cetățenie și pașaport. Verifică viza, tranzitul, valabilitatea pașaportului și asigurarea din surse oficiale.",accomInfo:"Numele unității, adresa, tipul camerei și facilitățile vor fi publicate după confirmarea furnizorului.",includedInfo:"Serviciile incluse vor fi completate și confirmate înainte de publicarea ofertei.",excludedInfo:"Serviciile neincluse și cheltuielile personale vor fi precizate în oferta finală.",detailPending:"Programul și orele exacte vor fi confirmate de organizator."},
+EN:{navHome:"HOME",navTrips:"TRIPS",navAbout:"ABOUT",navContact:"CONTACT",future:"UPCOMING EXPERIENCES",hero:"Find your next journey.",heroSub:"Choose a month or explore all available trips.",monthLabel:"Select a month",allTrips:"All trips",availableTrips:"Available trips",reserve:"BOOK",advanceShort:"Deposit",seeAll:"VIEW ALL TRIPS ↗",empty:"There are no trips available this month.",aboutTitle:"More than a trip.",aboutText:"Experiences for people who want to discover places, meet people and collect authentic memories.",readAbout:"ABOUT US ↗",bookingTitle:"Request a booking",backTrip:"BACK TO TRIP",fullName:"Full name",phone:"Phone / WhatsApp",people:"Number of people",citizenship:"Citizenship / passport",otherCitizenship:"Other citizenship",message:"Message to the organizer",paymentMethod:"Payment method",cash:"Cash",bank:"Bank transfer",paymentSummary:"PAYMENT SUMMARY",totalPerPerson:"Total price / person",depositDue:"Deposit due",balanceDue:"Remaining balance",depositNote:"The deposit is paid after booking confirmation. The organizer will send payment instructions.",sendRequest:"SEND REQUEST ↗",demoNotice:"Demo only: bookings and payments are not real.",contactTitle:"Let's plan the next experience.",contactNote:"Official contact details will be added before launch. In-person meetings are also possible.",admin:"ADMINISTRATION ↗",adminTitle:"Demo administration",adminDemo:"These changes are local to this demonstration.",confirmed:"Confirmed participants",capacity:"Group capacity",price:"Price (€)",advance:"Deposit (€)",save:"SAVE DEMO CHANGES",group:"Group information",seats:"Available seats",note:"Only bookings confirmed by the organizer are counted.",gallery:"Photo gallery",schedule:"Day-by-day itinerary",accom:"Accommodation",included:"What's included",excluded:"What's not included",flights:"Flight information",out:"Outbound flight",back:"Return flight",pending:"To be confirmed",docs:"Visa & travel documents",verify:"Verification required",book:"REQUEST BOOKING ↗",day:["Arrival and check-in","Activities and experiences","Breakfast and return"],adminSaved:"Demo changes have been updated.",requestDemo:"This is a demo. Your request was not submitted.",flightInfo:"Departure airport → Arrival airport. Airline, flight number, terminal and baggage: to be confirmed.",returnInfo:"Return flight details will be confirmed.",visaInfo:"Requirements depend on citizenship and passport. Verify visa, transit, passport validity and insurance through official sources.",accomInfo:"Accommodation name, address, room type and facilities will be published after supplier confirmation.",includedInfo:"Included services will be confirmed before the offer is published.",excludedInfo:"Excluded services and personal expenses will be listed in the final offer.",detailPending:"The detailed schedule and exact times will be confirmed by the organizer."},
+RU:{navHome:"ГЛАВНАЯ",navTrips:"ПОЕЗДКИ",navAbout:"О НАС",navContact:"КОНТАКТЫ",future:"БУДУЩИЕ ПУТЕШЕСТВИЯ",hero:"Найди своё следующее путешествие.",heroSub:"Выбери месяц или посмотри все доступные поездки.",monthLabel:"Выбрать месяц",allTrips:"Все путешествия",availableTrips:"Доступные путешествия",reserve:"БРОНИРОВАНИЕ",advanceShort:"Аванс",seeAll:"СМОТРЕТЬ ВСЕ ПОЕЗДКИ ↗",empty:"В этом месяце поездок нет.",aboutTitle:"Больше, чем путешествие.",aboutText:"Впечатления для тех, кто хочет открывать новые места, знакомиться и создавать настоящие воспоминания.",readAbout:"О НАС ↗",bookingTitle:"Запросить бронирование",backTrip:"НАЗАД К ПОЕЗДКЕ",fullName:"Имя и фамилия",phone:"Телефон / WhatsApp",people:"Количество человек",citizenship:"Гражданство / паспорт",otherCitizenship:"Другое гражданство",message:"Сообщение организатору",paymentMethod:"Способ оплаты",cash:"Наличные",bank:"Банковский перевод",paymentSummary:"ИТОГО К ОПЛАТЕ",totalPerPerson:"Полная цена / человек",depositDue:"Предоплата",balanceDue:"Остаток к оплате",depositNote:"Предоплата вносится после подтверждения бронирования. Организатор отправит инструкции по оплате.",sendRequest:"ОТПРАВИТЬ ЗАПРОС ↗",demoNotice:"Демонстрация: бронирования и платежи не настоящие.",contactTitle:"Давайте спланируем новое путешествие.",contactNote:"Официальные контакты будут добавлены перед запуском. Возможны личные встречи.",admin:"УПРАВЛЕНИЕ ↗",adminTitle:"Демонстрационное управление",adminDemo:"Изменения действуют только в этой демонстрации.",confirmed:"Подтверждённые участники",capacity:"Вместимость группы",price:"Цена (€)",advance:"Предоплата (€)",save:"СОХРАНИТЬ ДЕМО",group:"Информация о группе",seats:"Свободные места",note:"Учитываются только бронирования, подтверждённые организатором.",gallery:"Фотогалерея",schedule:"Программа по дням",accom:"Проживание",included:"Что включено",excluded:"Что не включено",flights:"Информация о рейсах",out:"Перелёт туда",back:"Обратный перелёт",pending:"Уточняется",docs:"Виза и документы для поездки",verify:"Требуется проверка",book:"ЗАПРОСИТЬ БРОНИРОВАНИЕ ↗",day:["Прибытие и заселение","Активности и впечатления","Завтрак и возвращение"],adminSaved:"Демонстрационные изменения обновлены.",requestDemo:"Это демонстрация. Запрос не отправлен.",flightInfo:"Аэропорт отправления → аэропорт прибытия. Авиакомпания, номер рейса, терминал и багаж: уточняются.",returnInfo:"Детали обратного рейса будут подтверждены.",visaInfo:"Требования зависят от гражданства и паспорта. Проверьте визу, транзит, срок действия паспорта и страховку по официальным источникам.",accomInfo:"Название жилья, адрес, тип номера и удобства будут опубликованы после подтверждения поставщика.",includedInfo:"Включённые услуги будут подтверждены до публикации предложения.",excludedInfo:"Дополнительные услуги и личные расходы будут указаны в окончательном предложении.",detailPending:"Подробная программа и точное время будут подтверждены организатором."}
 };
 
-let lang="RO",
- theme="dark",
- selectedTrip="bukovel";
-let adminData={confirmed:0,
-capacity:12,
-price:450,
-advance:100};
+let lang="RO", theme="dark", selectedTrip="bukovel";
+let adminData={confirmed:0,capacity:12,price:450,advance:100};
 const SUPABASE_URL="https://kjtjzbwgdgdgudupezcf.supabase.co";
 const SUPABASE_KEY="sb_publishable_y3tV0UqsRntr4kS6te3bIQ_mulKzGFV";
 const ADMIN_EMAIL="cotovicivalentin@gmail.com";
-const sb=window.supabase.createClient(SUPABASE_URL,
-SUPABASE_KEY);
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let adminSession=null;
 
 async function loadPersistentSettings(){
- const {data,
-error}=await sb.from("trip_settings").select("*").eq("trip_id",
-"bukovel").maybeSingle();
+ const {data,error}=await sb.from("trip_settings").select("*").eq("trip_id","bukovel").maybeSingle();
  if(error){console.error(error);return;}
  if(data){
-  adminData={confirmed:data.confirmed,
-capacity:data.capacity,
-price:Number(data.price),
-advance:Number(data.advance)};
-  ["adminConfirmed",
-"adminCapacity",
-"adminPrice",
-"adminAdvance"].forEach((id,
-i)=>{
-   document.getElementById(id).value=[adminData.confirmed,
-adminData.capacity,
-adminData.price,
-adminData.advance][i];
+  adminData={confirmed:data.confirmed,capacity:data.capacity,price:Number(data.price),advance:Number(data.advance)};
+  ["adminConfirmed","adminCapacity","adminPrice","adminAdvance"].forEach((id,i)=>{
+   document.getElementById(id).value=[adminData.confirmed,adminData.capacity,adminData.price,adminData.advance][i];
   });
   const trip=trips.find(x=>x.id==="bukovel");
   trip.price=adminData.price;trip.advance=adminData.advance;
@@ -512,52 +149,11 @@ function money(n){return `${Number(n).toLocaleString("en-US")} €`}
 function bukovelDateMarkup(date){
  const m=String(date).match(/^(\d{1,2})[–-](\d{1,2})\.(\d{2})\.(\d{4})$/);
  if(!m)return date;
- const [,
-from,
-to,
-month,
-year]=m;
- const names={RO:["ianuarie",
-"februarie",
-"martie",
-"aprilie",
-"mai",
-"iunie",
-"iulie",
-"august",
-"septembrie",
-"octombrie",
-"noiembrie",
-"decembrie"],
-EN:["January",
-"February",
-"March",
-"April",
-"May",
-"June",
-"July",
-"August",
-"September",
-"October",
-"November",
-"December"],
-RU:["января",
-"февраля",
-"марта",
-"апреля",
-"мая",
-"июня",
-"июля",
-"августа",
-"сентября",
-"октября",
-"ноября",
-"декабря"]};
+ const [,from,to,month,year]=m;
+ const names={RO:["ianuarie","februarie","martie","aprilie","mai","iunie","iulie","august","septembrie","octombrie","noiembrie","decembrie"],EN:["January","February","March","April","May","June","July","August","September","October","November","December"],RU:["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"]};
  const monthName=(names[lang]||names.RO)[Number(month)-1]||month;
  const readable=lang==="EN"?`${monthName} ${from}–${to}`:`${from}–${to} ${monthName}`;
- const fromPadded=from.padStart(2,"0");
- const toPadded=to.padStart(2,"0");
- return `<span class="bukovel-date-display">${readable}<small>${fromPadded}.${month}.${year} – ${toPadded}.${month}.${year}</small></span>`;
+ return `<span class="bukovel-date-display">${readable}<small>${from}.${month}.${year} – ${to}.${month}.${year}</small></span>`;
 }
 
 function setLanguage(next){
@@ -565,10 +161,8 @@ function setLanguage(next){
  document.documentElement.lang=next.toLowerCase();
  document.querySelectorAll("[data-lang]").forEach(b=>{
   const active=b.dataset.lang===lang;
-  b.classList.toggle("active",
-active);
-  b.setAttribute("aria-pressed",
-String(active));
+  b.classList.toggle("active",active);
+  b.setAttribute("aria-pressed",String(active));
  });
  document.querySelectorAll("[data-i18n]").forEach(el=>{
   const key=el.dataset.i18n;
@@ -585,13 +179,11 @@ String(active));
 }
 
 function buildMonthOptions(){
- const select=$("#monthFilter"),
-old=select.value||"all";
+ const select=$("#monthFilter"),old=select.value||"all";
  select.innerHTML="";
  const all=document.createElement("option");
  all.value="all";all.textContent=t().allTrips;select.append(all);
- months[lang].forEach((m,
-i)=>{
+ months[lang].forEach((m,i)=>{
   const o=document.createElement("option");o.value=String(i);o.textContent=m;select.append(o);
  });
  select.value=old;
@@ -630,8 +222,7 @@ function renderCards(){
  $("#emptyState").hidden=shown.length!==0;
  shown.forEach(x=>{
   const card=document.createElement("article");card.className="trip-card";
-  const photos=x.id==="bukovel"?x.cardPhotos:x.id==="andorra"?[x.image,
-...x.gallery]:[x.image];
+  const photos=(x.id==="bukovel"||x.id==="morocco")?x.cardPhotos:x.id==="andorra"?[x.image,...x.gallery]:[x.image];
   const imageMarkup=photos.length>1?
    `<div class="trip-image-slider" data-slider="${x.id}" aria-label="${x.name[lang]}">
     ${photos.map((src,i)=>`<img class="trip-slide ${i===0?"is-active":""}" src="${src}" alt="${x.name[lang]} — ${i+1}" ${i===0?'loading="eager"':'loading="lazy"'}>`).join("")}
@@ -647,51 +238,34 @@ function renderCards(){
    <button class="pill-button outline discover-btn" data-trip="${x.id}">${t().reserve}</button></div>`;
   list.append(card);
  });
- list.querySelectorAll("[data-trip]").forEach(b=>b.addEventListener("click",
-()=>openTrip(b.dataset.trip)));
+ list.querySelectorAll("[data-trip]").forEach(b=>b.addEventListener("click",()=>openTrip(b.dataset.trip)));
  addTripSliderStyles();
  list.querySelectorAll(".trip-image-slider").forEach(slider=>{
-  const slides=[...slider.querySelectorAll(".trip-slide")],
-dots=[...slider.querySelectorAll(".trip-slider-dot")];
-  let current=0,
-timer;
+  const slides=[...slider.querySelectorAll(".trip-slide")],dots=[...slider.querySelectorAll(".trip-slider-dot")];
+  let current=0,timer;
   const show=index=>{
    current=(index+slides.length)%slides.length;
-   slides.forEach((img,
-i)=>img.classList.toggle("is-active",
-i===current));
-   dots.forEach((dot,
-i)=>dot.classList.toggle("is-active",
-i===current));
+   slides.forEach((img,i)=>img.classList.toggle("is-active",i===current));
+   dots.forEach((dot,i)=>dot.classList.toggle("is-active",i===current));
   };
   const stop=()=>{if(timer)clearInterval(timer)};
-  const start=()=>{stop();timer=setInterval(()=>show(current+1),
-4200)};
-  slider.querySelector(".prev").addEventListener("click",
-()=>{show(current-1);start()});
-  slider.querySelector(".next").addEventListener("click",
-()=>{show(current+1);start()});
-  dots.forEach((dot,
-i)=>dot.addEventListener("click",
-()=>{show(i);start()}));
-  slider.addEventListener("mouseenter",
-stop);slider.addEventListener("mouseleave",start);
-  slider.addEventListener("focusin",
-stop);slider.addEventListener("focusout",start);
+  const start=()=>{stop();timer=setInterval(()=>show(current+1),4200)};
+  slider.querySelector(".prev").addEventListener("click",()=>{show(current-1);start()});
+  slider.querySelector(".next").addEventListener("click",()=>{show(current+1);start()});
+  dots.forEach((dot,i)=>dot.addEventListener("click",()=>{show(i);start()}));
+  slider.addEventListener("mouseenter",stop);slider.addEventListener("mouseleave",start);
+  slider.addEventListener("focusin",stop);slider.addEventListener("focusout",start);
   start();
  });
 }
 
 function getTrip(){return trips.find(x=>x.id===selectedTrip)||trips[0]}
 
-function sliderMarkup(images,
-className,
-altText){
+function sliderMarkup(images,className,altText){
  const photos=(images||[]).filter(Boolean);if(!photos.length)return "";
  return `<div class="oneway-slider ${className||""}" data-oneway-slider>
   <div class="oneway-slider-track">${photos.map((src,i)=>`<img class="oneway-slide ${i===0?"is-active":""}" src="${src}" alt="${altText||"Fotografie"} ${i+1}" loading="${i===0?"eager":"lazy"}">`).join("")}</div>
-  ${photos.length>1?`<button class="oneway-arrow prev" type="button" aria-label="Fotografia precedentă">‹</button><button class="oneway-arrow next" type="button" aria-label="Fotografia următoare">›</button><div class="oneway-dots">${photos.map((_,
-i)=>`<button class="oneway-dot ${i===0?"is-active":""}" type="button" aria-label="Fotografia ${i+1}"></button>`).join("")}</div><span class="oneway-counter">1 / ${photos.length}</span>`:""}
+  ${photos.length>1?`<button class="oneway-arrow prev" type="button" aria-label="Fotografia precedentă">‹</button><button class="oneway-arrow next" type="button" aria-label="Fotografia următoare">›</button><div class="oneway-dots">${photos.map((_,i)=>`<button class="oneway-dot ${i===0?"is-active":""}" type="button" aria-label="Fotografia ${i+1}"></button>`).join("")}</div><span class="oneway-counter">1 / ${photos.length}</span>`:""}
  </div>`;
 }
 function initOnewaySliders(root=document){
@@ -791,6 +365,162 @@ function renderDetail(){
   <section class="detail-section"><h2>Spa & relaxare</h2><div class="info-card"><h3>Caldea · Andorra</h3><p>O seară de relaxare la complexul Spa Caldea este inclusă în experiență.</p></div></section>
   <div class="bukovel-actions andorra-bottom-actions"><button class="pill-button primary full" id="detailBookBottom">${t().book} ↗</button><a class="pill-button outline full" href="https://t.me/cotovici" target="_blank" rel="noopener">TELEGRAM ↗</a></div>`;
   initOnewaySliders(d);
+ }else if(x.id==="morocco"){
+  const days=x.schedule.map((day,i)=>{
+   const titles={
+    RO:["Sosire în Marrakech","Descoperim Marrakech","Cascadele Ouzoud","Oceanul din Taghazout","Balon cu aer cald și deșertul Agafay","Zi liberă sau excursie la Casablanca","Întoarcerea acasă"],
+    EN:["Arrival in Marrakech","Discover Marrakech","Ouzoud Waterfalls","The ocean in Taghazout","Hot-air balloon and Agafay Desert","Free day or Casablanca excursion","Return journey"],
+    RU:["Прибытие в Марракеш","Знакомство с Марракешем","Водопады Узуд","Океан в Тагазуте","Воздушный шар и пустыня Агафай","Свободный день или поездка в Касабланку","Возвращение домой"]
+   };
+   return `<details class="accordion" ${i===0?"open":""}><summary>${lang==="EN"?"DAY":lang==="RU"?"ДЕНЬ":"ZIUA"} ${i+1} — ${titles[lang][i]}</summary><div class="accordion-content">${day[lang]}</div></details>`;
+  }).join("");
+
+  const included={
+   RO:["Toate biletele de avion, conform itinerarului","Cazare pe durata călătoriei","O noapte în deșertul Agafay — Luxury Camp Kalyptos","Toate transferurile prevăzute în program","Zbor cu balonul cu aer cald","Excursie la Cascadele Ouzoud","Bilet de intrare la Jardin Majorelle","Tur-lider pe toată durata călătoriei"],
+   EN:["All flight tickets according to the itinerary","Accommodation throughout the trip","One night in the Agafay Desert — Luxury Camp Kalyptos","All transfers included in the itinerary","Hot-air balloon flight","Excursion to the Ouzoud Waterfalls","Entrance ticket to Jardin Majorelle","Tour leader throughout the trip"],
+   RU:["Все авиабилеты согласно маршруту","Проживание на протяжении поездки","Одна ночь в пустыне Агафай — Luxury Camp Kalyptos","Все трансферы по программе","Полёт на воздушном шаре","Экскурсия к водопадам Узуд","Входной билет в Jardin Majorelle","Сопровождение тур-лидера на протяжении поездки"]
+  };
+  const excluded={
+   RO:["55 € — viză pentru deținătorii pașapoartelor moldovenesc sau ucrainean, dacă este necesară","Mesele și cheltuielile personale","Excursia suplimentară la Casablanca","Vizita la hammamul tradițional marocan"],
+   EN:["€55 — visa for holders of Moldovan or Ukrainian passports, if required","Meals and personal expenses","Optional excursion to Casablanca","Visit to a traditional Moroccan hammam"],
+   RU:["55 € — виза для обладателей молдавского или украинского паспорта, при необходимости","Питание и личные расходы","Дополнительная экскурсия в Касабланку","Посещение традиционного марокканского хаммама"]
+  };
+  const flightTitle={
+   RO:{main:"Informații despre zboruri",out:"Zbor dus · 10 februarie 2027",ret:"Zbor retur · 16 februarie 2027",airportNote:"Atenție: aterizarea în Milano este pe aeroportul Bergamo (BGY), iar următorul zbor pleacă de pe aeroportul Malpensa (MXP). Transferul dintre aceste aeroporturi trebuie organizat separat.",summary:"Toate biletele de avion de pe itinerar sunt incluse în prețul călătoriei. Prețurile individuale ale biletelor nu sunt afișate."},
+   EN:{main:"Flight information",out:"Outbound flights · 10 February 2027",ret:"Return flights · 16 February 2027",airportNote:"Please note: arrival in Milan is at Bergamo Airport (BGY), while the next flight departs from Malpensa Airport (MXP). The transfer between these airports must be arranged separately.",summary:"All flights on this itinerary are included in the trip price. Individual ticket prices are not displayed."},
+   RU:{main:"Информация о перелётах",out:"Перелёт туда · 10 февраля 2027",ret:"Обратный перелёт · 16 февраля 2027",airportNote:"Внимание: прилёт в Милан осуществляется в аэропорт Бергамо (BGY), а следующий рейс отправляется из аэропорта Мальпенса (MXP). Трансфер между этими аэропортами необходимо организовать отдельно.",summary:"Все авиабилеты по маршруту включены в стоимость поездки. Отдельные цены билетов не отображаются."}
+  }[lang];
+
+  const flightLeg=(title,airline,time,route,duration)=>`
+   <div class="flight-leg">
+    <strong>${title}</strong>
+    <div class="flight-time">${time}</div>
+    <p>${route}</p>
+    <p><strong>${airline}</strong> · ${duration} · ${lang==="EN"?"Direct":lang==="RU"?"Прямой рейс":"Direct"}</p>
+   </div>`;
+
+  const groupText={
+   RO:"Grup restrâns — 9 turiști + tur-lider.",
+   EN:"A small group — 9 tourists + tour leader.",
+   RU:"Небольшая группа — 9 туристов + тур-лидер."
+  }[lang];
+
+  const stayText={
+   RO:"Cazare în Marrakech",
+   EN:"Accommodation in Marrakech",
+   RU:"Проживание в Марракеше"
+  }[lang];
+
+  const stayDesc={
+   RO:"Fotografiile prezintă riadul din Marrakech. Numele proprietății și detaliile suplimentare de cazare pot fi adăugate după confirmare.",
+   EN:"The photos show the riad in Marrakech. The property's name and any additional accommodation details can be added once confirmed.",
+   RU:"На фотографиях представлен риад в Марракеше. Название объекта и дополнительные детали проживания можно добавить после подтверждения."
+  }[lang];
+
+  const campTitle={
+   RO:"O noapte în deșertul Agafay",
+   EN:"One night in the Agafay Desert",
+   RU:"Одна ночь в пустыне Агафай"
+  }[lang];
+
+  const campDesc={
+   RO:"O experiență specială în deșert, cu cazare în corturile Luxury Camp Kalyptos.",
+   EN:"A special desert experience, staying overnight in the tents at Luxury Camp Kalyptos.",
+   RU:"Особенное впечатление в пустыне с ночёвкой в шатрах Luxury Camp Kalyptos."
+  }[lang];
+
+  const priceText={
+   RO:{heading:"Costul călătoriei",early:"900 € / persoană — pentru rezervările efectuate până la 25 ianuarie 2027.",late:"1000 € / persoană — începând cu 26 ianuarie 2027.",deposit:"Avans pentru rezervare: 450 € / persoană."},
+   EN:{heading:"Trip price",early:"€900 per person — for bookings made by 25 January 2027.",late:"€1,000 per person — from 26 January 2027.",deposit:"Booking deposit: €450 per person."},
+   RU:{heading:"Стоимость путешествия",early:"900 € / человек — при бронировании до 25 января 2027 года.",late:"1000 € / человек — начиная с 26 января 2027 года.",deposit:"Аванс для бронирования: 450 € / человек."}
+  }[lang];
+
+  d.innerHTML=`
+   <p class="detail-country">${x.country[lang]} / ${x.duration[lang]}</p>
+   <h1 class="detail-title">${x.name[lang]}</h1>
+   <p class="detail-date">${bukovelDateMarkup(x.date)}</p>
+   <p class="detail-price">${money(x.price)} <span>/ ${lang==="EN"?"person":lang==="RU"?"человек":"persoană"}</span></p>
+   <p class="andorra-deposit">${lang==="EN"?"Booking deposit":lang==="RU"?"Аванс для бронирования":"Avans pentru rezervare"}: <strong>${money(x.advance)}</strong> / ${lang==="EN"?"person":lang==="RU"?"человек":"persoană"}</p>
+   <p class="detail-description">${x.desc[lang]}</p>
+   ${sliderMarkup([x.detailImage,...x.cardPhotos.slice(1)],"morocco-hero-slider","Morocco")}
+
+   <section class="detail-section">
+    <p class="eyebrow">BOOKING TRANSPARENCY</p>
+    <h2>${t().group}</h2>
+    <div class="group-stats">
+     <div><div class="stat-number">0</div><div class="stat-label">${t().confirmed}</div></div>
+     <div><div class="stat-number">9</div><div class="stat-label">${t().capacity}</div></div>
+     <div><div class="stat-number">9</div><div class="stat-label">${t().seats}</div></div>
+    </div>
+    <p class="transparency-note">${groupText}</p>
+    <div class="bukovel-actions">
+     <button class="pill-button primary full" id="detailBook">${t().book}</button>
+     <a class="pill-button outline full" href="https://t.me/cotovici" target="_blank" rel="noopener">TELEGRAM ↗</a>
+    </div>
+   </section>
+
+   <section class="detail-section">
+    <h2>${t().gallery}</h2>
+    ${sliderMarkup(x.gallery,"morocco-gallery-slider","Morocco — galerie foto")}
+   </section>
+
+   <section class="detail-section">
+    <h2>${stayText}</h2>
+    ${sliderMarkup(x.riadImages,"morocco-riad-slider","Riad in Marrakech")}
+    <div class="info-card"><p>${stayDesc}</p></div>
+   </section>
+
+   <section class="detail-section">
+    <h2>${campTitle}</h2>
+    ${sliderMarkup(x.campImages,"morocco-camp-slider","Luxury Camp Kalyptos — Agafay")}
+    <div class="info-card"><p>${campDesc}</p></div>
+   </section>
+
+   <section class="detail-section">
+    <h2>${t().schedule}</h2>
+    ${days}
+   </section>
+
+   <section class="detail-section">
+    <h2>${lang==="EN"?"What's included":lang==="RU"?"Что включено":"Ce este inclus în preț"}</h2>
+    <div class="info-card bukovel-list">${included[lang].map(item=>`<p>✓ ${item}</p>`).join("")}</div>
+   </section>
+
+   <section class="detail-section">
+    <h2>${lang==="EN"?"What's not included":lang==="RU"?"Что не включено":"Ce nu este inclus"}</h2>
+    <div class="info-card bukovel-list">${excluded[lang].map(item=>`<p>✕ ${item}</p>`).join("")}</div>
+   </section>
+
+   <section class="detail-section">
+    <h2>${flightTitle.main}</h2>
+    <div class="info-card andorra-flight">
+     <h3>✈ ${flightTitle.out}</h3>
+     ${flightLeg("Chișinău (RMO) → București Otopeni (OTP)","HiSky Europe","07:50 – 08:40","RMO → OTP","50 min")}
+     ${flightLeg("București Otopeni (OTP) → Marrakech (RAK)","Wizz Air Malta","14:05 – 17:10","OTP → RAK","5 h 05 min")}
+     <hr>
+     <h3>✈ ${flightTitle.ret}</h3>
+     ${flightLeg("Marrakech Menara (RAK) → Milano Bergamo (BGY)","Ryanair","06:10 – 10:30","RAK → BGY","3 h 20 min")}
+     <div class="flight-leg"><strong>${lang==="EN"?"Airport change in Milan":lang==="RU"?"Смена аэропорта в Милане":"Schimbare de aeroport la Milano"}</strong><p>${flightTitle.airportNote}</p></div>
+     ${flightLeg("Milano Malpensa (MXP) → Chișinău (RMO)","Polaris","14:55 – 18:30","MXP → RMO","2 h 35 min")}
+     <p class="small-note">${flightTitle.summary}</p>
+    </div>
+   </section>
+
+   <section class="detail-section">
+    <h2>${priceText.heading}</h2>
+    <div class="info-card">
+     <p>${priceText.early}</p>
+     <p>${priceText.late}</p>
+     <p><strong>${priceText.deposit}</strong></p>
+    </div>
+   </section>
+
+   <div class="bukovel-actions">
+    <button class="pill-button primary full" id="detailBookBottom">${t().book}</button>
+    <a class="pill-button outline full" href="https://t.me/cotovici" target="_blank" rel="noopener">TELEGRAM ↗</a>
+   </div>
+  `;
+  initOnewaySliders(d);
  }else{
   d.innerHTML=`
   <p class="detail-country">${x.country[lang]} / ${x.duration[lang]}</p><h1 class="detail-title">${x.name[lang]}</h1><p class="detail-date">${bukovelDateMarkup(x.date)}</p><p class="detail-price">${money(x.price)}</p><p class="detail-description">${x.desc[lang]}</p>
@@ -808,15 +538,9 @@ function renderDetail(){
 }
 
 function showPage(name){
- ["home",
-"detail",
-"booking",
-"about",
-"contact"].forEach(p=>$("#"+p+"Page").hidden=p!==name);
- document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",
-(name==="home"&&b.dataset.page==="home")||(name===b.dataset.page)));
- window.scrollTo({top:0,
-behavior:"smooth"});
+ ["home","detail","booking","about","contact"].forEach(p=>$("#"+p+"Page").hidden=p!==name);
+ document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",(name==="home"&&b.dataset.page==="home")||(name===b.dataset.page)));
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 function openTrip(id){selectedTrip=id;renderDetail();showPage("detail")}
 function openBooking(){updateBookingSummary();$("#bookingFeedback").hidden=true;showPage("booking")}
@@ -833,127 +557,78 @@ function renderStaticPage(which){
  }
 }
 
-document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",
-()=>setLanguage(b.dataset.lang)));
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLanguage(b.dataset.lang)));
 
-$("#themeToggle").addEventListener("click",
-()=>{
+$("#themeToggle").addEventListener("click",()=>{
  theme=theme==="dark"?"warm":"dark";
  document.documentElement.dataset.theme=theme==="warm"?"warm":"";
  document.querySelector('meta[name="theme-color"]').content=theme==="warm"?"#f4efe5":"#080808";
 });
 
-$("#monthFilter").addEventListener("change",
-renderCards);
-$("#showAllTrips").addEventListener("click",
-()=>{$("#monthFilter").value="all";renderCards()});
-$("#backToTrips").addEventListener("click",
-()=>showPage("home"));
-$("#backToDetail").addEventListener("click",
-()=>showPage("detail"));
+$("#monthFilter").addEventListener("change",renderCards);
+$("#showAllTrips").addEventListener("click",()=>{$("#monthFilter").value="all";renderCards()});
+$("#backToTrips").addEventListener("click",()=>showPage("home"));
+$("#backToDetail").addEventListener("click",()=>showPage("detail"));
 
-document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",
-()=>{
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>{
  const p=b.dataset.page;
  if(p==="about"||p==="contact")renderStaticPage(p);
  showPage(p);
 }));
 
-document.querySelectorAll("[data-scroll-trips]").forEach(b=>b.addEventListener("click",
-()=>{
+document.querySelectorAll("[data-scroll-trips]").forEach(b=>b.addEventListener("click",()=>{
  showPage("home");
- setTimeout(()=>$("#tripsAnchor").scrollIntoView({behavior:"smooth"}),
-100);
+ setTimeout(()=>$("#tripsAnchor").scrollIntoView({behavior:"smooth"}),100);
 }));
 
 emailjs.init({publicKey:"r2KMPkNg5nTUn94VP"});
 
-$("#bookingForm").addEventListener("submit",
-async e=>{
+$("#bookingForm").addEventListener("submit",async e=>{
  e.preventDefault();
- const form=e.currentTarget,
-button=form.querySelector('button[type="submit"]'),
-feedback=$("#bookingFeedback"),
-data=new FormData(form),
-trip=getTrip(),
-people=Number(data.get("people"));
- const citizenshipNames={md:"Republica Moldova",
-ro:"România",
-other:"Altă cetățenie"};
+ const form=e.currentTarget,button=form.querySelector('button[type="submit"]'),feedback=$("#bookingFeedback"),data=new FormData(form),trip=getTrip(),people=Number(data.get("people"));
+ const citizenshipNames={md:"Republica Moldova",ro:"România",other:"Altă cetățenie"};
  const templateParams={
-  trip:trip.name[lang],
-date:trip.date,
-name:data.get("fullName"),
-phone:data.get("phone"),
-people,
-
-  citizenship:citizenshipNames[data.get("citizenship")],
-payment:data.get("payment"),
-
-  total:money(trip.price*people),
-deposit:money(trip.advance*people),
-message:data.get("message")||"Fără mesaj"
+  trip:trip.name[lang],date:trip.date,name:data.get("fullName"),phone:data.get("phone"),people,
+  citizenship:citizenshipNames[data.get("citizenship")],payment:data.get("payment"),
+  total:money(trip.price*people),deposit:money(trip.advance*people),message:data.get("message")||"Fără mesaj"
  };
  button.disabled=true;button.textContent="SE TRIMITE...";
  try{
-  await emailjs.send("service_55c838n",
-"template_alwjyte",
-templateParams);
+  await emailjs.send("service_55c838n","template_alwjyte",templateParams);
   feedback.textContent=lang==="RO"?"Solicitarea a fost trimisă cu succes! Te vom contacta pentru confirmare.":lang==="EN"?"Your request was sent successfully! We will contact you to confirm.":"Запрос успешно отправлен! Мы свяжемся с вами для подтверждения.";
   feedback.hidden=false;form.reset();updateBookingSummary();
  }catch(error){
-  console.error("EmailJS error:",
-error);
+  console.error("EmailJS error:",error);
   feedback.textContent=lang==="RO"?"Nu am putut trimite solicitarea. Te rugăm să încerci din nou.":lang==="EN"?"We couldn't send your request. Please try again.":"Не удалось отправить запрос. Попробуйте ещё раз.";
   feedback.hidden=false;
  }finally{button.disabled=false;button.textContent=t().sendRequest;}
 });
 
-$("#adminToggle").addEventListener("click",
-async()=>{
+$("#adminToggle").addEventListener("click",async()=>{
  $("#adminPanel").hidden=!$("#adminPanel").hidden;
  if(!$("#adminPanel").hidden)await checkAdminSession();
 });
-$("#adminLoginButton").addEventListener("click",
-async()=>{
- const email=$("#adminEmail").value.trim().toLowerCase(),
-password=$("#adminPassword").value;
+$("#adminLoginButton").addEventListener("click",async()=>{
+ const email=$("#adminEmail").value.trim().toLowerCase(),password=$("#adminPassword").value;
  if(email!==ADMIN_EMAIL){$("#adminFeedback").textContent="Acces permis doar administratorului.";return;}
- const {error}=await sb.auth.signInWithPassword({email,
-password});
+ const {error}=await sb.auth.signInWithPassword({email,password});
  if(error){$("#adminFeedback").textContent="Autentificare nereușită. Verifică datele contului.";return;}
  $("#adminFeedback").textContent="Autentificare reușită.";await checkAdminSession();
 });
-$("#adminLogout").addEventListener("click",
-async()=>{
+$("#adminLogout").addEventListener("click",async()=>{
  await sb.auth.signOut();adminSession=null;showAdminState(false);$("#adminFeedback").textContent="Ai ieșit din cont.";
 });
-$("#saveAdmin").addEventListener("click",
-async()=>{
+$("#saveAdmin").addEventListener("click",async()=>{
  if(!adminSession||adminSession.user.email!==ADMIN_EMAIL){$("#adminFeedback").textContent="Autentifică-te pentru a salva.";return;}
- const next={trip_id:"bukovel",
-confirmed:Math.max(0,
-Number($("#adminConfirmed").value)||0),
-capacity:Math.max(1,
-Number($("#adminCapacity").value)||1),
-price:Math.max(0,
-Number($("#adminPrice").value)||0),
-advance:Math.max(0,
-Number($("#adminAdvance").value)||0),
-updated_at:new Date().toISOString()};
- const {error}=await sb.from("trip_settings").upsert(next,
-{onConflict:"trip_id"});
+ const next={trip_id:"bukovel",confirmed:Math.max(0,Number($("#adminConfirmed").value)||0),capacity:Math.max(1,Number($("#adminCapacity").value)||1),price:Math.max(0,Number($("#adminPrice").value)||0),advance:Math.max(0,Number($("#adminAdvance").value)||0),updated_at:new Date().toISOString()};
+ const {error}=await sb.from("trip_settings").upsert(next,{onConflict:"trip_id"});
  if(error){console.error(error);$("#adminFeedback").textContent="Salvarea a eșuat. Verifică configurarea bazei de date.";return;}
- adminData={confirmed:next.confirmed,
-capacity:next.capacity,
-price:next.price,
-advance:next.advance};
+ adminData={confirmed:next.confirmed,capacity:next.capacity,price:next.price,advance:next.advance};
  const trip=trips.find(x=>x.id==="bukovel");trip.price=next.price;trip.advance=next.advance;
  $("#adminFeedback").textContent="Modificările au fost salvate permanent.";
  renderCards();if(!$("#detailPage").hidden)renderDetail();
 });
-sb.auth.onAuthStateChange((_event,
-session)=>{
+sb.auth.onAuthStateChange((_event,session)=>{
  adminSession=session;showAdminState(!!session&&session.user.email===ADMIN_EMAIL);
 });
 
