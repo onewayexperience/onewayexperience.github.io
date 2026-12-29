@@ -12,7 +12,7 @@ const trips = [
   duration:{RO:"7 ZILE",EN:"7 DAYS",RU:"7 ДНЕЙ"},
   price:900,
   advance:450,
-  capacity:9,
+  capacity:10,
   priceAfter:1000,
   priceBeforeDate:"2027-01-26",
   desc:{
@@ -112,7 +112,7 @@ const months={RO:["Ianuarie","Februarie","Martie","Aprilie","Mai","Iunie","Iulie
 const dict={
 RO:{navHome:"ACASĂ",navTrips:"CĂLĂTORII",navAbout:"DESPRE",navContact:"CONTACT",future:"EXPERIENȚE VIITOARE",hero:"Găsește următoarea călătorie.",heroSub:"Alege luna sau explorează toate călătoriile disponibile.",monthLabel:"Selectează luna",allTrips:"Toate călătoriile",availableTrips:"Călătorii disponibile",reserve:"REZERVARE",advanceShort:"Avans",seeAll:"VEZI TOATE CĂLĂTORIILE ↗",empty:"Nu sunt călătorii disponibile în această lună.",aboutTitle:"Mai mult decât o călătorie.",aboutText:"Experiențe create pentru oameni care vor să descopere locuri, să cunoască oameni și să adune amintiri autentice.",readAbout:"DESPRE NOI ↗",bookingTitle:"Solicită rezervarea",backTrip:"ÎNAPOI LA CĂLĂTORIE",fullName:"Nume și prenume",phone:"Telefon / WhatsApp",people:"Număr de persoane",citizenship:"Cetățenie / pașaport",otherCitizenship:"Altă cetățenie",message:"Mesaj pentru organizator",paymentMethod:"Metoda de plată",cash:"Cash",bank:"Transfer bancar",paymentSummary:"REZUMATUL PLĂȚII",totalPerPerson:"Preț total / persoană",depositDue:"Avans de achitat",balanceDue:"Rest de plată",depositNote:"Avansul se achită după confirmarea rezervării. Organizatorul va transmite instrucțiunile de plată.",sendRequest:"TRIMITE SOLICITAREA ↗",demoNotice:"Machetă demonstrativă: rezervările și plățile nu sunt reale.",contactTitle:"Hai să planificăm următoarea experiență.",contactNote:"Datele oficiale de contact vor fi adăugate înainte de lansare. Sunt posibile și întâlniri în persoană.",admin:"ADMINISTRARE ↗",adminTitle:"Administrare demonstrativă",adminDemo:"Aceste modificări sunt locale, doar pentru această demonstrație.",confirmed:"Participanți confirmați",capacity:"Capacitate grup",price:"Preț (€)",advance:"Avans (€)",save:"SALVEAZĂ ÎN DEMO",group:"Informații despre grup",seats:"Locuri disponibile",note:"Afișăm doar rezervările confirmate de organizator.",gallery:"Galerie foto",schedule:"Program pe zile",accom:"Cazare",included:"Ce este inclus",excluded:"Ce nu este inclus",flights:"Informații despre zboruri",out:"Zbor dus",back:"Zbor retur",pending:"De confirmat",docs:"Viză și documente de călătorie",verify:"Verificare necesară",book:"SOLICITĂ REZERVAREA ↗",day:["Sosire și cazare","Activități și experiențe","Mic dejun și întoarcere"],adminSaved:"Modificările demonstrative au fost actualizate.",requestDemo:"Aceasta este o demonstrație. Solicitarea nu a fost transmisă.",flightInfo:"Aeroport de plecare → Aeroport de sosire. Companie, număr zbor, terminal și bagaje: de confirmat.",returnInfo:"Detaliile zborului retur vor fi confirmate.",visaInfo:"Cerințele depind de cetățenie și pașaport. Verifică viza, tranzitul, valabilitatea pașaportului și asigurarea din surse oficiale.",accomInfo:"Numele unității, adresa, tipul camerei și facilitățile vor fi publicate după confirmarea furnizorului.",includedInfo:"Serviciile incluse vor fi completate și confirmate înainte de publicarea ofertei.",excludedInfo:"Serviciile neincluse și cheltuielile personale vor fi precizate în oferta finală.",detailPending:"Programul și orele exacte vor fi confirmate de organizator."},
 EN:{navHome:"HOME",navTrips:"TRIPS",navAbout:"ABOUT",navContact:"CONTACT",future:"UPCOMING EXPERIENCES",hero:"Find your next journey.",heroSub:"Choose a month or explore all available trips.",monthLabel:"Select a month",allTrips:"All trips",availableTrips:"Available trips",reserve:"BOOK",advanceShort:"Deposit",seeAll:"VIEW ALL TRIPS ↗",empty:"There are no trips available this month.",aboutTitle:"More than a trip.",aboutText:"Experiences for people who want to discover places, meet people and collect authentic memories.",readAbout:"ABOUT US ↗",bookingTitle:"Request a booking",backTrip:"BACK TO TRIP",fullName:"Full name",phone:"Phone / WhatsApp",people:"Number of people",citizenship:"Citizenship / passport",otherCitizenship:"Other citizenship",message:"Message to the organizer",paymentMethod:"Payment method",cash:"Cash",bank:"Bank transfer",paymentSummary:"PAYMENT SUMMARY",totalPerPerson:"Total price / person",depositDue:"Deposit due",balanceDue:"Remaining balance",depositNote:"The deposit is paid after booking confirmation. The organizer will send payment instructions.",sendRequest:"SEND REQUEST ↗",demoNotice:"Demo only: bookings and payments are not real.",contactTitle:"Let's plan the next experience.",contactNote:"Official contact details will be added before launch. In-person meetings are also possible.",admin:"ADMINISTRATION ↗",adminTitle:"Demo administration",adminDemo:"These changes are local to this demonstration.",confirmed:"Confirmed participants",capacity:"Group capacity",price:"Price (€)",advance:"Deposit (€)",save:"SAVE DEMO CHANGES",group:"Group information",seats:"Available seats",note:"Only bookings confirmed by the organizer are counted.",gallery:"Photo gallery",schedule:"Day-by-day itinerary",accom:"Accommodation",included:"What's included",excluded:"What's not included",flights:"Flight information",out:"Outbound flight",back:"Return flight",pending:"To be confirmed",docs:"Visa & travel documents",verify:"Verification required",book:"REQUEST BOOKING ↗",day:["Arrival and check-in","Activities and experiences","Breakfast and return"],adminSaved:"Demo changes have been updated.",requestDemo:"This is a demo. Your request was not submitted.",flightInfo:"Departure airport → Arrival airport. Airline, flight number, terminal and baggage: to be confirmed.",returnInfo:"Return flight details will be confirmed.",visaInfo:"Requirements depend on citizenship and passport. Verify visa, transit, passport validity and insurance through official sources.",accomInfo:"Accommodation name, address, room type and facilities will be published after supplier confirmation.",includedInfo:"Included services will be confirmed before the offer is published.",excludedInfo:"Excluded services and personal expenses will be listed in the final offer.",detailPending:"The detailed schedule and exact times will be confirmed by the organizer."},
-RU:{navHome:"ГЛАВНАЯ",navTrips:"ПОЕЗДКИ",navAbout:"О НАС",navContact:"КОНТАКТЫ",future:"БУДУЩИЕ ПУТЕШЕСТВИЯ",hero:"Найди своё следующее путешествие.",heroSub:"Выбери месяц или посмотри все доступные поездки.",monthLabel:"Выбрать месяц",allTrips:"Все путешествия",availableTrips:"Доступные путешествия",reserve:"БРОНИРОВАНИЕ",advanceShort:"Аванс",seeAll:"СМОТРЕТЬ ВСЕ ПОЕЗДКИ ↗",empty:"В этом месяце поездок нет.",aboutTitle:"Больше, чем путешествие.",aboutText:"Впечатления для тех, кто хочет открывать новые места, знакомиться и создавать настоящие воспоминания.",readAbout:"О НАС ↗",bookingTitle:"Запросить бронирование",backTrip:"НАЗАД К ПОЕЗДКЕ",fullName:"Имя и фамилия",phone:"Телефон / WhatsApp",people:"Количество человек",citizenship:"Гражданство / паспорт",otherCitizenship:"Другое гражданство",message:"Сообщение организатору",paymentMethod:"Способ оплаты",cash:"Наличные",bank:"Банковский перевод",paymentSummary:"ИТОГО К ОПЛАТЕ",totalPerPerson:"Полная цена / человек",depositDue:"Предоплата",balanceDue:"Остаток к оплате",depositNote:"Предоплата вносится после подтверждения бронирования. Организатор отправит инструкции по оплате.",sendRequest:"ОТПРАВИТЬ ЗАПРОС ↗",demoNotice:"Демонстрация: бронирования и платежи не настоящие.",contactTitle:"Давайте спланируем новое путешествие.",contactNote:"Официальные контакты будут добавлены перед запуском. Возможны личные встречи.",admin:"УПРАВЛЕНИЕ ↗",adminTitle:"Демонстрационное управление",adminDemo:"Изменения действуют только в этой демонстрации.",confirmed:"Подтверждённые участники",capacity:"Вместимость группы",price:"Цена (€)",advance:"Предоплата (€)",save:"СОХРАНИТЬ ДЕМО",group:"Информация о группе",seats:"Свободные места",note:"Учитываются только бронирования, подтверждённые организатором.",gallery:"Фотогалерея",schedule:"Программа по дням",accom:"Проживание",included:"Что включено",excluded:"Что не включено",flights:"Информация о рейсах",out:"Перелёт туда",back:"Обратный перелёт",pending:"Уточняется",docs:"Виза и документы для поездки",verify:"Требуется проверка",book:"ЗАПРОСИТЬ БРОНИРОВАНИЕ ↗",day:["Прибытие и заселение","Активности и впечатления","Завтрак и возвращение"],adminSaved:"Демонстрационные изменения обновлены.",requestDemo:"Это демонстрация. Запрос не отправлен.",flightInfo:"Аэропорт отправления → аэропорт прибытия. Авиакомпания, номер рейса, терминал и багаж: уточняются.",returnInfo:"Детали обратного рейса будут подтверждены.",visaInfo:"Требования зависят от гражданства и паспорта. Проверьте визу, транзит, срок действия паспорта и страховку по официальным источникам.",accomInfo:"Название жилья, адрес, тип номера и удобства будут опубликованы после подтверждения поставщика.",includedInfo:"Включённые услуги будут подтверждены до публикации предложения.",excludedInfo:"Дополнительные услуги и личные расходы будут указаны в окончательном предложении.",detailPending:"Подробная программа и точное время будут подтверждены организатором."}
+RU:{navHome:"ГЛАВНАЯ",navTrips:"ПОЕЗДКИ",navAbout:"О НАС",navContact:"КОНТАКТЫ",future:"БУДУЩИЕ ПУТЕШЕСТВИЯ",hero:"Найди своё следующее путешествие.",heroSub:"Выбери месяц или посмотри все доступные поездки.",monthLabel:"Выбрать месяц",allTrips:"Все путешествия",availableTrips:"Доступные путешествия",reserve:"БРОНИРОВАНИЕ",advanceShort:"Аванс",seeAll:"СМОТРЕТЬ ВСЕ ПОЕЗДКИ ↗",empty:"В этом месяце поездок нет.",aboutTitle:"Больше, чем путешествие.",aboutText:"Впечатления для тех, кто хочет открывать новые места, знакомиться и создавать настоящие воспоминания.",readAbout:"О НАС ↗",bookingTitle:"Запросить бронирование",backTrip:"НАЗАД К ПОЕЗДКЕ",fullName:"Имя и фамилия",phone:"Телефон / WhatsApp",people:"Количество человек",citizenship:"Гражданство / паспорт",otherCitizenship:"Другое гражданство",message:"Сообщение организатору",paymentMethod:"Способ оплаты",paymentMethod:"Способ оплаты",cash:"Наличные",bank:"Банковский перевод",paymentSummary:"ИТОГО К ОПЛАТЕ",totalPerPerson:"Полная цена / человек",depositDue:"Предоплата",balanceDue:"Остаток к оплате",depositNote:"Предоплата вносится после подтверждения бронирования. Организатор отправит инструкции по оплате.",sendRequest:"ОТПРАВИТЬ ЗАПРОС ↗",demoNotice:"Демонстрация: бронирования и платежи не настоящие.",contactTitle:"Давайте спланируем новое путешествие.",contactNote:"Официальные контакты будут добавлены перед запуском. Возможны личные встречи.",admin:"УПРАВЛЕНИЕ ↗",adminTitle:"Демонстрационное управление",adminDemo:"Изменения действуют только в этой демонстрации.",confirmed:"Подтверждённые участники",capacity:"Вместимость группы",price:"Цена (€)",advance:"Предоплата (€)",save:"СОХРАНИТЬ ДЕМО",group:"Информация о группе",seats:"Свободные места",note:"Учитываются только бронирования, подтверждённые организатором.",gallery:"Фотогалерея",schedule:"Программа по дням",accom:"Проживание",included:"Что включено",excluded:"Что не включено",flights:"Информация о рейсах",out:"Перелёт туда",back:"Обратный перелёт",pending:"Уточняется",docs:"Виза и документы для поездки",verify:"Требуется проверка",book:"ЗАПРОСИТЬ БРОНИРОВАНИЕ ↗",day:["Прибытие и заселение","Активности и впечатления","Завтрак и возвращение"],adminSaved:"Демонстрационные изменения обновлены.",requestDemo:"Это демонстрация. Запрос не отправлен.",flightInfo:"Аэропорт отправления → аэропорт прибытия. Авиакомпания, номер рейса, терминал и багаж: уточняются.",returnInfo:"Детали обратного рейса будут подтверждены.",visaInfo:"Требования зависят от гражданства и паспорта. Проверьте визу, транзит, срок действия паспорта и страховку по официальным источникам.",accomInfo:"Название жилья, адрес, тип номера и удобства будут опубликованы после подтверждения поставщика.",includedInfo:"Включённые услуги будут подтверждены до публикации предложения.",excludedInfo:"Дополнительные услуги и личные расходы будут указаны в окончательном предложении.",detailPending:"Подробная программа и точное время будут подтверждены организатором."}
 };
 
 let lang="RO", theme="dark", selectedTrip="bukovel";
@@ -381,9 +381,9 @@ function renderDetail(){
    RU:["Все авиабилеты согласно маршруту","Проживание на протяжении поездки","Одна ночь в пустыне Агафай — Luxury Camp Kalyptos","Все трансферы по программе","Полёт на воздушном шаре","Экскурсия к водопадам Узуд","Входной билет в Jardin Majorelle","Сопровождение тур-лидера на протяжении поездки"]
   };
   const excluded={
-   RO:["55 € — viză pentru deținătorii pașapoartelor moldovenesc sau ucrainean, dacă este necesară","Mesele și cheltuielile personale","Excursia suplimentară la Casablanca","Vizita la hammamul tradițional marocan"],
-   EN:["€55 — visa for holders of Moldovan or Ukrainian passports, if required","Meals and personal expenses","Optional excursion to Casablanca","Visit to a traditional Moroccan hammam"],
-   RU:["55 € — виза для обладателей молдавского или украинского паспорта, при необходимости","Питание и личные расходы","Дополнительная экскурсия в Касабланку","Посещение традиционного марокканского хаммама"]
+   RO:["55 € — viză pentru deținătorii pașapoartelor moldovenesc sau ucrainean, dacă este necesară","Mesele și cheltuielile personale (micul dejun opțional costă 7 € / persoană)","Excursia suplimentară la Casablanca","Vizita la hammamul tradițional marocan"],
+   EN:["€55 — visa for holders of Moldovan or Ukrainian passports, if required","Meals and personal expenses (optional breakfast costs €7 per person)","Optional excursion to Casablanca","Visit to a traditional Moroccan hammam"],
+   RU:["55 € — виза для обладателей молдавского или украинского паспорта, при необходимости","Питание и личные расходы (завтрак по желанию — 7 € с человека)","Дополнительная экскурсия в Касабланку","Посещение традиционного марокканского хаммама"]
   };
   const flightTitle={
    RO:{main:"Informații despre zboruri",out:"Zbor dus · 10 februarie 2027",ret:"Zbor retur · 16 februarie 2027",airportNote:"Atenție: aterizarea în Milano este pe aeroportul Bergamo (BGY), iar următorul zbor pleacă de pe aeroportul Malpensa (MXP). Transferul dintre aceste aeroporturi trebuie organizat separat.",summary:"Toate biletele de avion de pe itinerar sunt incluse în prețul călătoriei. Prețurile individuale ale biletelor nu sunt afișate."},
@@ -400,9 +400,9 @@ function renderDetail(){
    </div>`;
 
   const groupText={
-   RO:"Grup restrâns — 9 turiști + tur-lider.",
-   EN:"A small group — 9 tourists + tour leader.",
-   RU:"Небольшая группа — 9 туристов + тур-лидер."
+   RO:"Grup restrâns — 10 turiști + tur-lider.",
+   EN:"A small group — 10 tourists + tour leader.",
+   RU:"Небольшая группа — 10 туристов + тур-лидер."
   }[lang];
 
   const stayText={
@@ -411,10 +411,82 @@ function renderDetail(){
    RU:"Проживание в Марракеше"
   }[lang];
 
-  const stayDesc={
-   RO:"Fotografiile prezintă riadul din Marrakech. Numele proprietății și detaliile suplimentare de cazare pot fi adăugate după confirmare.",
-   EN:"The photos show the riad in Marrakech. The property's name and any additional accommodation details can be added once confirmed.",
-   RU:"На фотографиях представлен риад в Марракеше. Название объекта и дополнительные детали проживания можно добавить после подтверждения."
+  const riadInfo={
+   RO:{
+    intro:"Dar Radia este un riad privat, cald și primitor, rezervat exclusiv grupului nostru. Îmbină confortul cu farmecul tradițional marocan și este potrivit pentru grupuri.",
+    highlights:[
+     "Riadul este rezervat integral și exclusiv grupului.",
+     "5 dormitoare, fiecare cu baie privată.",
+     "Capacitate de cazare: până la 11 persoane.",
+     "Piscină în curtea interioară (patio).",
+     "Terasă însorită cu șezlonguri.",
+     "Hammam tradițional marocan pe terasă.",
+     "Amplasat în inima medinei, la aproximativ 10 minute de piața Jemaa el-Fna."
+    ],
+    layoutHeading:"Compartimentarea riadului",
+    layout:[
+     "Parter: bucătărie, toaletă pentru oaspeți, living tradițional marocan, zonă de dining și un dormitor dublu cu baie proprie.",
+     "Etaj: 3 dormitoare — două duble și unul triplu — fiecare cu baie proprie.",
+     "Terasă: al cincilea dormitor dublu, cu hammam tradițional."
+    ],
+    accessHeading:"Accesul oaspeților și servicii",
+    access:"Oaspeții au acces la întregul riad, cu excepția unei zone de spălătorie/depozitare rezervate personalului. Mașina de spălat poate fi folosită sub supravegherea menajerei.",
+    service:"Menajera este prezentă în fiecare dimineață pentru curățarea camerelor și întreținerea riadului.",
+    breakfastHeading:"Mic dejun opțional",
+    breakfast:"Micul dejun NU este inclus în prețul călătoriei. Poate fi solicitat separat, la 7 € / persoană. Include ceai de mentă, cafea, suc proaspăt de portocale, iaurt, fructe, pâine și clătite marocane, gem, miere și ouă.",
+    meals:"La cerere, se pot organiza și prânzul sau cina: meniu Classic — 20 €, Royal Couscous — 25 €, meniu pentru copii sub 12 ani — 15 €.",
+    breakfastShort:"Mic dejun opțional: 7 € / persoană. Nu este inclus în preț."
+   },
+   EN:{
+    intro:"Dar Radia is a warm and welcoming private riad, reserved exclusively for our group. It combines comfort with traditional Moroccan charm and is ideal for group stays.",
+    highlights:[
+     "The entire riad is reserved for the exclusive use of our group.",
+     "5 bedrooms, each with a private bathroom.",
+     "Accommodation capacity: up to 11 people.",
+     "Swimming pool in the central patio.",
+     "Sunny terrace with sun loungers.",
+     "Traditional Moroccan hammam on the terrace.",
+     "Located in the heart of the medina, approximately 10 minutes from Jemaa el-Fna square."
+    ],
+    layoutHeading:"Riad layout",
+    layout:[
+     "Ground floor: kitchen, guest toilet, traditional living room, dining area and one double bedroom with an en-suite bathroom.",
+     "Upper floor: 3 bedrooms — two double rooms and one triple room — each with its own bathroom.",
+     "Terrace: the fifth double bedroom, with a traditional hammam."
+    ],
+    accessHeading:"Guest access and services",
+    access:"Guests have access to the entire riad except for a laundry/storage area reserved for staff. The washing machine can be used under the housekeeper's supervision.",
+    service:"The housekeeper is on-site every morning to clean the rooms and maintain the riad.",
+    breakfastHeading:"Optional breakfast",
+    breakfast:"Breakfast is NOT included in the trip price. It can be requested separately for €7 per person. It includes mint tea, coffee, fresh orange juice, yogurt, fruit, bread and Moroccan pancakes, jam, honey and eggs.",
+    meals:"Lunch or dinner can also be arranged on request: Classic Menu — €20, Royal Couscous — €25, Children's Menu (under 12) — €15.",
+    breakfastShort:"Optional breakfast: €7 per person. Not included in the trip price."
+   },
+   RU:{
+    intro:"Dar Radia — уютный частный риад, который будет полностью зарезервирован для нашей группы. Здесь сочетаются комфорт и традиционный марокканский стиль.",
+    highlights:[
+     "Весь риад предоставляется исключительно нашей группе.",
+     "5 спален, каждая с собственной ванной комнатой.",
+     "Вместимость — до 11 человек.",
+     "Бассейн во внутреннем дворике (патио).",
+     "Солнечная терраса с шезлонгами.",
+     "Традиционный марокканский хаммам на террасе.",
+     "Риад находится в сердце медины, примерно в 10 минутах от площади Джемаа-эль-Фна."
+    ],
+    layoutHeading:"Планировка риада",
+    layout:[
+     "Первый этаж: кухня, гостевой туалет, традиционная гостиная, обеденная зона и одна спальня с двуспальной кроватью и собственной ванной.",
+     "Верхний этаж: 3 спальни — две двухместные и одна трёхместная, каждая со своей ванной комнатой.",
+     "Терраса: пятая спальня с двуспальной кроватью и традиционным хаммамом."
+    ],
+    accessHeading:"Доступ гостей и услуги",
+    access:"Гости могут пользоваться всем риадом, кроме прачечной/кладовой, предназначенной для персонала. Стиральной машиной можно пользоваться под присмотром домработницы.",
+    service:"Домработница приходит каждое утро для уборки комнат и ухода за риадом.",
+    breakfastHeading:"Завтрак по желанию",
+    breakfast:"Завтрак НЕ включён в стоимость поездки. Его можно заказать отдельно за 7 € с человека. В завтрак входят мятный чай, кофе, свежевыжатый апельсиновый сок, йогурт, фрукты, хлеб и марокканские блинчики, джем, мёд и яйца.",
+    meals:"Обед или ужин также можно заказать отдельно: меню Classic — 20 €, Royal Couscous — 25 €, детское меню (до 12 лет) — 15 €.",
+    breakfastShort:"Завтрак по желанию: 7 € с человека. Не включён в стоимость поездки."
+   }
   }[lang];
 
   const campTitle={
@@ -449,8 +521,8 @@ function renderDetail(){
     <h2>${t().group}</h2>
     <div class="group-stats">
      <div><div class="stat-number">0</div><div class="stat-label">${t().confirmed}</div></div>
-     <div><div class="stat-number">9</div><div class="stat-label">${t().capacity}</div></div>
-     <div><div class="stat-number">9</div><div class="stat-label">${t().seats}</div></div>
+     <div><div class="stat-number">10</div><div class="stat-label">${t().capacity}</div></div>
+     <div><div class="stat-number">10</div><div class="stat-label">${t().seats}</div></div>
     </div>
     <p class="transparency-note">${groupText}</p>
     <div class="bukovel-actions">
@@ -466,8 +538,21 @@ function renderDetail(){
 
    <section class="detail-section">
     <h2>${stayText}</h2>
-    ${sliderMarkup(x.riadImages,"morocco-riad-slider","Riad in Marrakech")}
-    <div class="info-card"><p>${stayDesc}</p></div>
+    ${sliderMarkup(x.riadImages,"morocco-riad-slider","Dar Radia — Marrakech")}
+    <div class="info-card bukovel-list">
+     <p>${riadInfo.intro}</p>
+     <ul class="bukovel-list">${riadInfo.highlights.map(item=>`<li>${item}</li>`).join("")}</ul>
+     <h3>${riadInfo.layoutHeading}</h3>
+     <ul class="bukovel-list">${riadInfo.layout.map(item=>`<li>${item}</li>`).join("")}</ul>
+     <h3>${riadInfo.accessHeading}</h3>
+     <p>${riadInfo.access}</p>
+     <p>${riadInfo.service}</p>
+     <div class="bukovel-included-note">
+      <strong>${riadInfo.breakfastHeading}</strong>
+      <p>${riadInfo.breakfast}</p>
+      <p>${riadInfo.meals}</p>
+     </div>
+    </div>
    </section>
 
    <section class="detail-section">
