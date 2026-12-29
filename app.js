@@ -1,4 +1,3 @@
-
 const trips = [
  {id:"bucovina",month:0,name:{RO:"Bucovina",EN:"Bucovina",RU:"Буковина"},country:{RO:"ROMÂNIA",EN:"ROMANIA",RU:"РУМЫНИЯ"},date:"22–24.01.2027",duration:{RO:"3 ZILE",EN:"3 DAYS",RU:"3 ДНЯ"},price:300,advance:100,desc:{RO:"O escapadă de iarnă în Bucovina, cu atmosferă de cabană și natură.",EN:"A winter escape in Bucovina, surrounded by nature and cozy mountain cabins.",RU:"Зимнее путешествие по Буковине, среди природы и уютных горных домиков."},image:"pexels-chiper-catalin-marian-519691-2887131.jpg",detailImage:"pexels-claudia-romanescu-495850568-32588432.jpg",gallery:["pexels-teodor-ionut-ungureanu-3081526-4674611.jpg"]},
  {id:"andorra",month:1,name:{RO:"Andorra",EN:"Andorra",RU:"Андорра"},country:{RO:"ANDORRA",EN:"ANDORRA",RU:"АНДОРРА"},date:"1–5.02.2027",duration:{RO:"5 ZILE / 4 NOPȚI",EN:"5 DAYS / 4 NIGHTS",RU:"5 ДНЕЙ / 4 НОЧИ"},price:900,advance:300,capacity:10,desc:{RO:"Ski trip în inima Pirineilor, cu zbor dus-întors, transferuri de la aeroport și o seară la Spa Caldea.",EN:"A ski escape in the heart of the Pyrenees, including return flights, airport transfers and an evening at Caldea Spa.",RU:"Лыжное путешествие в сердце Пиренеев: перелёт туда-обратно, трансферы из аэропорта и вечер в Caldea Spa."},image:"assets/andorra-ski-panorama.webp",detailImage:"assets/andorra-ski-panorama.webp",gallery:["assets/andorra-ski-village.webp","assets/andorra-ski-lift.webp","assets/andorra-ski-slope.webp","assets/andorra-ski-snowboard.webp","assets/andorra-ski-cafe.webp","assets/andorra-pas-de-la-casa-street.webp"],accommodationImages:["assets/andorra-apartment-living.webp","assets/andorra-hotel-double-room.webp","assets/andorra-hotel-bedroom.webp","assets/andorra-hotel-bathroom.webp","assets/andorra-hotel-lounge.webp","assets/andorra-hotel-reception.webp","assets/andorra-hotel-room.webp"]},
@@ -22,12 +21,17 @@ const SUPABASE_KEY="sb_publishable_y3tV0UqsRntr4kS6te3bIQ_mulKzGFV";
 const ADMIN_EMAIL="cotovicivalentin@gmail.com";
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let adminSession=null;
+
 async function loadPersistentSettings(){
  const {data,error}=await sb.from("trip_settings").select("*").eq("trip_id","bucovina").maybeSingle();
  if(error){console.error(error);return;}
- if(data){adminData={confirmed:data.confirmed,capacity:data.capacity,price:Number(data.price),advance:Number(data.advance)};
-  ["adminConfirmed","adminCapacity","adminPrice","adminAdvance"].forEach((id,i)=>document.getElementById(id).value=[adminData.confirmed,adminData.capacity,adminData.price,adminData.advance][i]);
-  const trip=trips.find(x=>x.id==="bucovina");trip.price=adminData.price;trip.advance=adminData.advance;
+ if(data){
+  adminData={confirmed:data.confirmed,capacity:data.capacity,price:Number(data.price),advance:Number(data.advance)};
+  ["adminConfirmed","adminCapacity","adminPrice","adminAdvance"].forEach((id,i)=>{
+   document.getElementById(id).value=[adminData.confirmed,adminData.capacity,adminData.price,adminData.advance][i];
+  });
+  const trip=trips.find(x=>x.id==="bucovina");
+  trip.price=adminData.price;trip.advance=adminData.advance;
   renderCards();if(!$("#detailPage").hidden)renderDetail();
  }
 }
@@ -60,22 +64,17 @@ function setLanguage(next){
  updateBookingSummary();
  if(!$("#aboutPage").hidden)renderStaticPage("about");
  if(!$("#contactPage").hidden)renderStaticPage("contact");
-loadPersistentSettings();
-checkAdminSession();
+ loadPersistentSettings();
+ checkAdminSession();
 }
 
 function buildMonthOptions(){
  const select=$("#monthFilter"),old=select.value||"all";
  select.innerHTML="";
  const all=document.createElement("option");
- all.value="all";
- all.textContent=t().allTrips;
- select.append(all);
+ all.value="all";all.textContent=t().allTrips;select.append(all);
  months[lang].forEach((m,i)=>{
-  const o=document.createElement("option");
-  o.value=String(i);
-  o.textContent=m;
-  select.append(o);
+  const o=document.createElement("option");o.value=String(i);o.textContent=m;select.append(o);
  });
  select.value=old;
 }
@@ -89,8 +88,7 @@ function addTripSliderStyles(){
  .trip-image-slider .trip-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 900ms ease;display:block}
  .trip-image-slider .trip-slide.is-active{opacity:1}
  .trip-slider-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:38px;height:38px;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(0,0,0,.38);color:white;font-size:23px;line-height:1;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px)}
- .trip-slider-arrow.prev{left:12px}
- .trip-slider-arrow.next{right:12px}
+ .trip-slider-arrow.prev{left:12px}.trip-slider-arrow.next{right:12px}
  .trip-slider-dots{position:absolute;z-index:3;left:0;right:0;bottom:13px;display:flex;justify-content:center;gap:7px}
  .trip-slider-dot{width:7px;height:7px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.55);cursor:pointer;transition:width .3s ease,background .3s ease}
  .trip-slider-dot.is-active{width:22px;background:#fff}
@@ -100,120 +98,120 @@ function addTripSliderStyles(){
 }
 
 function renderCards(){
- const list=$("#tripCards");
- list.innerHTML="";
+ const list=$("#tripCards");list.innerHTML="";
  const month=$("#monthFilter").value||"all";
  const shown=trips.filter(x=>month==="all"||String(x.month)===month);
  $("#emptyState").hidden=shown.length!==0;
-
  shown.forEach(x=>{
-  const card=document.createElement("article");
-  card.className="trip-card";
-
+  const card=document.createElement("article");card.className="trip-card";
   const photos=x.id==="bucovina"?[
    "pexels-chiper-catalin-marian-519691-2887131.jpg",
    "pexels-claudia-romanescu-495850568-32588432.jpg",
    "pexels-teodor-ionut-ungureanu-3081526-4674611.jpg"
-  ]:[x.image];
-
+  ]:x.id==="andorra"?[x.image,...x.gallery]:[x.image];
   const imageMarkup=photos.length>1?
    `<div class="trip-image-slider" data-slider="${x.id}" aria-label="${x.name[lang]}">
     ${photos.map((src,i)=>`<img class="trip-slide ${i===0?"is-active":""}" src="${src}" alt="${x.name[lang]} — ${i+1}" ${i===0?'loading="eager"':'loading="lazy"'}>`).join("")}
     <button class="trip-slider-arrow prev" type="button" aria-label="Fotografia precedentă">‹</button>
     <button class="trip-slider-arrow next" type="button" aria-label="Fotografia următoare">›</button>
-    <div class="trip-slider-dots">
-     ${photos.map((_,i)=>`<button class="trip-slider-dot ${i===0?"is-active":""}" type="button" aria-label="Fotografia ${i+1}"></button>`).join("")}
-    </div>
-   </div>`:
-   `<img class="trip-image" src="${x.image}" alt="${x.name[lang]}" loading="lazy">`;
-
+    <div class="trip-slider-dots">${photos.map((_,i)=>`<button class="trip-slider-dot ${i===0?"is-active":""}" type="button" aria-label="Fotografia ${i+1}"></button>`).join("")}</div>
+   </div>`:`<img class="trip-image" src="${x.image}" alt="${x.name[lang]}" loading="lazy">`;
   card.innerHTML=`
    ${imageMarkup}
-   <div class="trip-meta">
-    <span>${x.country[lang]} / ${x.duration[lang]}</span>
-    <span>${x.date}</span>
-   </div>
-   <h3>${x.name[lang]}</h3>
-   <p>${x.desc[lang]}</p>
-   <div class="trip-card-bottom">
-    <div class="trip-price-wrap">
-     <span class="trip-price">${money(x.price)}</span>
-     <span class="trip-advance">${t().advanceShort}: ${money(x.advance)}</span>
-    </div>
-    <button class="pill-button outline discover-btn" data-trip="${x.id}">${t().reserve}</button>
-   </div>`;
+   <div class="trip-meta"><span>${x.country[lang]} / ${x.duration[lang]}</span><span>${x.date}</span></div>
+   <h3>${x.name[lang]}</h3><p>${x.desc[lang]}</p>
+   <div class="trip-card-bottom"><div class="trip-price-wrap"><span class="trip-price">${money(x.price)}</span><span class="trip-advance">${t().advanceShort}: ${money(x.advance)}</span></div>
+   <button class="pill-button outline discover-btn" data-trip="${x.id}">${t().reserve}</button></div>`;
   list.append(card);
  });
-
- list.querySelectorAll("[data-trip]").forEach(b=>
-  b.addEventListener("click",()=>openTrip(b.dataset.trip))
- );
-
+ list.querySelectorAll("[data-trip]").forEach(b=>b.addEventListener("click",()=>openTrip(b.dataset.trip)));
  addTripSliderStyles();
-
  list.querySelectorAll(".trip-image-slider").forEach(slider=>{
-  const slides=[...slider.querySelectorAll(".trip-slide")];
-  const dots=[...slider.querySelectorAll(".trip-slider-dot")];
+  const slides=[...slider.querySelectorAll(".trip-slide")],dots=[...slider.querySelectorAll(".trip-slider-dot")];
   let current=0,timer;
-
   const show=index=>{
    current=(index+slides.length)%slides.length;
    slides.forEach((img,i)=>img.classList.toggle("is-active",i===current));
    dots.forEach((dot,i)=>dot.classList.toggle("is-active",i===current));
   };
-
   const stop=()=>{if(timer)clearInterval(timer)};
   const start=()=>{stop();timer=setInterval(()=>show(current+1),4200)};
-
-  slider.querySelector(".prev").addEventListener("click",()=>{
-   show(current-1);
-   start();
-  });
-  slider.querySelector(".next").addEventListener("click",()=>{
-   show(current+1);
-   start();
-  });
-  dots.forEach((dot,i)=>dot.addEventListener("click",()=>{
-   show(i);
-   start();
-  }));
-
-  slider.addEventListener("mouseenter",stop);
-  slider.addEventListener("mouseleave",start);
-  slider.addEventListener("focusin",stop);
-  slider.addEventListener("focusout",start);
+  slider.querySelector(".prev").addEventListener("click",()=>{show(current-1);start()});
+  slider.querySelector(".next").addEventListener("click",()=>{show(current+1);start()});
+  dots.forEach((dot,i)=>dot.addEventListener("click",()=>{show(i);start()}));
+  slider.addEventListener("mouseenter",stop);slider.addEventListener("mouseleave",start);
+  slider.addEventListener("focusin",stop);slider.addEventListener("focusout",start);
   start();
  });
 }
 
 function getTrip(){return trips.find(x=>x.id===selectedTrip)||trips[0]}
 
+function sliderMarkup(images,className,altText){
+ const photos=(images||[]).filter(Boolean);if(!photos.length)return "";
+ return `<div class="oneway-slider ${className||""}" data-oneway-slider>
+  <div class="oneway-slider-track">${photos.map((src,i)=>`<img class="oneway-slide ${i===0?"is-active":""}" src="${src}" alt="${altText||"Fotografie"} ${i+1}" loading="${i===0?"eager":"lazy"}">`).join("")}</div>
+  ${photos.length>1?`<button class="oneway-arrow prev" type="button" aria-label="Fotografia precedentă">‹</button><button class="oneway-arrow next" type="button" aria-label="Fotografia următoare">›</button><div class="oneway-dots">${photos.map((_,i)=>`<button class="oneway-dot ${i===0?"is-active":""}" type="button" aria-label="Fotografia ${i+1}"></button>`).join("")}</div><span class="oneway-counter">1 / ${photos.length}</span>`:""}
+ </div>`;
+}
+function initOnewaySliders(root=document){
+ root.querySelectorAll("[data-oneway-slider]").forEach(slider=>{
+  if(slider.dataset.initialized==="1")return;slider.dataset.initialized="1";
+  const slides=[...slider.querySelectorAll(".oneway-slide")];if(slides.length<2)return;
+  const dots=[...slider.querySelectorAll(".oneway-dot")],counter=slider.querySelector(".oneway-counter");
+  let current=0,timer;
+  const show=index=>{
+   current=(index+slides.length)%slides.length;
+   slides.forEach((el,i)=>el.classList.toggle("is-active",i===current));
+   dots.forEach((el,i)=>el.classList.toggle("is-active",i===current));
+   if(counter)counter.textContent=`${current+1} / ${slides.length}`;
+  };
+  const stop=()=>{if(timer)clearInterval(timer)};
+  const start=()=>{stop();timer=setInterval(()=>show(current+1),4200)};
+  slider.querySelector(".prev")?.addEventListener("click",()=>{show(current-1);start()});
+  slider.querySelector(".next")?.addEventListener("click",()=>{show(current+1);start()});
+  dots.forEach((dot,i)=>dot.addEventListener("click",()=>{show(i);start()}));
+  slider.addEventListener("mouseenter",stop);slider.addEventListener("mouseleave",start);
+  slider.addEventListener("focusin",stop);slider.addEventListener("focusout",start);
+  let touchX=0;
+  slider.addEventListener("touchstart",e=>{touchX=e.changedTouches[0].screenX;stop()},{passive:true});
+  slider.addEventListener("touchend",e=>{const delta=e.changedTouches[0].screenX-touchX;if(Math.abs(delta)>40)show(current+(delta<0?1:-1));start()},{passive:true});
+  start();
+ });
+}
+
 function renderDetail(){
  const x=getTrip(),d=$("#tripDetail");
  if(x.id==="andorra"){
   d.innerHTML=`
   <p class="detail-country">${x.country[lang]} / ${x.duration[lang]}</p>
-  <h1 class="detail-title">${x.name[lang]}</h1>
-  <p class="detail-date">${x.date}</p>
+  <h1 class="detail-title">${x.name[lang]}</h1><p class="detail-date">${x.date}</p>
   <p class="detail-price">${money(x.price)} <span class="andorra-per-person">/ persoană</span></p>
   <p class="andorra-deposit">Avans pentru rezervare: <strong>${money(x.advance)}</strong> / persoană</p>
   <p class="detail-description">${x.desc[lang]}</p>
-  <img class="detail-hero" src="${x.detailImage}" alt="Peisaj montan în Andorra">
+  ${sliderMarkup([x.detailImage,...x.gallery],"andorra-hero-slider","Andorra")}
   <section class="detail-section"><p class="eyebrow">BOOKING TRANSPARENCY</p><h2>${t().group}</h2>
    <div class="group-stats"><div><div class="stat-number">0</div><div class="stat-label">${t().confirmed}</div></div><div><div class="stat-number">10</div><div class="stat-label">${t().capacity}</div></div><div><div class="stat-number">10</div><div class="stat-label">${t().seats}</div></div></div>
-   <p class="transparency-note">Grup restrâns — maximum 10 turiști.</p><button class="pill-button primary full" id="detailBook">${t().book}</button></section>
-  <section class="detail-section"><h2>${t().gallery}</h2><div class="gallery andorra-gallery">${x.gallery.map((src,i)=>`<img src="${src}" alt="Andorra — ${i+1}" loading="lazy">`).join("")}</div></section>
-  <section class="detail-section andorra-accommodation"><p class="eyebrow">IMPORTANT · CAZARE</p><h2>Două hoteluri. Trei unități de cazare.</h2>
-   <p class="andorra-intro">Cei 10 turiști vor fi repartizați în două locații de cazare. Repartizarea este prezentată clar mai jos.</p>
-   <article class="stay-card"><div class="stay-heading"><span class="stay-number">01</span><div><h3>Hotelul 1 · Apartament</h3><p>4 persoane într-un singur apartament</p></div></div><img src="assets/andorra-apartment-living.webp" alt="Apartament cu dormitor și living" loading="lazy"><div class="stay-details"><strong>Dormitor + living</strong><span>Un apartament comun pentru 4 turiști, cu zonă de dormit și living.</span></div></article>
-   <article class="stay-card"><div class="stay-heading"><span class="stay-number">02</span><div><h3>Hotelul 2 · Două camere</h3><p>6 persoane în total</p></div></div><div class="stay-photo-grid"><img src="assets/andorra-hotel-double-room.webp" alt="Cameră hotel" loading="lazy"><img src="assets/andorra-hotel-bedroom.webp" alt="Dormitor hotel" loading="lazy"></div><div class="stay-details"><strong>2 camere × 3 persoane</strong><span>Fiecare cameră va găzdui câte 3 turiști.</span></div><div class="stay-extra-gallery">${x.accommodationImages.slice(3).map((src,i)=>`<img src="${src}" alt="Facilități cazare ${i+1}" loading="lazy">`).join("")}</div></article>
-   <p class="andorra-important-note"><strong>De reținut:</strong> nu toți participanții vor sta în același hotel. Grupul va fi împărțit între cele două hoteluri, conform repartizării de mai sus.</p>
+   <p class="transparency-note">Grup restrâns — maximum 10 turiști.</p>
+   <div class="andorra-actions"><button class="pill-button primary full" id="detailBook">${t().book}</button><a class="pill-button outline full" href="https://t.me/cotovici" target="_blank" rel="noopener">TELEGRAM ↗</a></div>
   </section>
-  <section class="detail-section"><h2>Ce este inclus în preț</h2><div class="info-card andorra-list"><p>✓ Zbor dus-întors</p><p>✓ Transfer aeroport – cazare și retur</p><p>✓ O seară la Spa Caldea, Andorra</p><p>✓ Cazare pentru 4 nopți</p></div></section>
+  <section class="detail-section"><h2>${t().gallery}</h2>${sliderMarkup(x.gallery,"andorra-gallery-slider","Galerie Andorra")}</section>
+  <section class="detail-section andorra-accommodation"><p class="eyebrow">IMPORTANT · CAZARE</p><h2>Două hoteluri. Trei unități de cazare.</h2>
+   <p class="andorra-intro">Cei 10 turiști vor fi repartizați în două locații de cazare, în funcție de organizarea grupului.</p>
+   ${sliderMarkup(x.accommodationImages,"andorra-stay-slider","Fotografie cazare Andorra")}
+   <div class="andorra-stay-facts">
+    <div class="stay-fact"><span class="stay-number">01</span><div><strong>Hotelul 1 · Apartament</strong><p><strong>4 persoane</strong> în același apartament, cu dormitor și living.</p></div></div>
+    <div class="stay-fact"><span class="stay-number">02</span><div><strong>Hotelul 2 · Două camere</strong><p><strong>3 persoane în fiecare cameră</strong> — 6 persoane în total.</p></div></div>
+   </div>
+   <p class="andorra-important-note"><strong>Important:</strong> grupul va fi împărțit între cele două hoteluri: 4 persoane în apartament și 3 persoane în fiecare dintre cele două camere.</p>
+   <p class="andorra-accom-included">Cazarea pentru toate cele 4 nopți este inclusă în preț.</p>
+  </section>
+  <section class="detail-section"><h2>Ce este inclus în preț</h2><div class="info-card andorra-list"><p>✓ Zbor dus-întors Chișinău – Barcelona</p><p>✓ Transfer aeroport – cazare și retur</p><p>✓ O seară la Spa Caldea, Andorra</p><p>✓ Cazare pentru 4 nopți</p></div></section>
   <section class="detail-section"><h2>Ce nu este inclus</h2><div class="info-card andorra-list"><p>– Mâncarea</p><p>– Skipass și închirierea echipamentului de schi: aproximativ <strong>230 € în total</strong> (estimativ)</p><p>– Taxiuri și alte deplasări locale. Sunt acoperite doar transferurile de la aeroport și retur.</p></div></section>
-  <section class="detail-section"><h2>Informații despre zbor</h2><div class="info-card"><h3>✈ Chișinău ⇄ Barcelona</h3><p>Zborul dus-întors este inclus în prețul turului. Orele și detaliile zborurilor vor fi comunicate înainte de plecare.</p></div></section>
+  <section class="detail-section"><h2>Informații despre zbor</h2><div class="info-card andorra-flight"><h3>✈ Chișinău ⇄ Barcelona</h3><div class="flight-leg"><strong>Zbor dus · 1 februarie 2027</strong><p>Ora decolării și ora aterizării: de completat conform biletului.</p></div><div class="flight-leg"><strong>Zbor retur · 5 februarie 2027</strong><p>Ora decolării și ora aterizării: de completat conform biletului.</p></div><p class="small-note">Zborul dus-întors este inclus în prețul turului.</p></div></section>
   <section class="detail-section"><h2>Spa & relaxare</h2><div class="info-card"><h3>Caldea · Andorra</h3><p>O seară de relaxare la complexul Spa Caldea este inclusă în experiență.</p></div></section>
-  <button class="pill-button primary full" id="detailBookBottom">${t().book}</button>`;
+  <div class="andorra-actions andorra-bottom-actions"><button class="pill-button primary full" id="detailBookBottom">${t().book}</button><a class="pill-button outline full" href="https://t.me/cotovici" target="_blank" rel="noopener">TELEGRAM ↗</a></div>`;
+  initOnewaySliders(d);
  }else{
   d.innerHTML=`
   <p class="detail-country">${x.country[lang]} / ${x.duration[lang]}</p><h1 class="detail-title">${x.name[lang]}</h1><p class="detail-date">${x.date}</p><p class="detail-price">${money(x.price)}</p><p class="detail-description">${x.desc[lang]}</p>
@@ -274,68 +272,27 @@ document.querySelectorAll("[data-scroll-trips]").forEach(b=>b.addEventListener("
  setTimeout(()=>$("#tripsAnchor").scrollIntoView({behavior:"smooth"}),100);
 }));
 
-emailjs.init({
- publicKey:"r2KMPkNg5nTUn94VP"
-});
+emailjs.init({publicKey:"r2KMPkNg5nTUn94VP"});
 
 $("#bookingForm").addEventListener("submit",async e=>{
  e.preventDefault();
-
- const form=e.currentTarget;
- const button=form.querySelector('button[type="submit"]');
- const feedback=$("#bookingFeedback");
- const data=new FormData(form);
- const trip=getTrip();
- const people=Number(data.get("people"));
-
- const citizenshipNames={
-  md:"Republica Moldova",
-  ro:"România",
-  other:"Altă cetățenie"
- };
-
+ const form=e.currentTarget,button=form.querySelector('button[type="submit"]'),feedback=$("#bookingFeedback"),data=new FormData(form),trip=getTrip(),people=Number(data.get("people"));
+ const citizenshipNames={md:"Republica Moldova",ro:"România",other:"Altă cetățenie"};
  const templateParams={
-  trip:trip.name[lang],
-  date:trip.date,
-  name:data.get("fullName"),
-  phone:data.get("phone"),
-  people:people,
-  citizenship:citizenshipNames[data.get("citizenship")],
-  payment:data.get("payment"),
-  total:money(trip.price*people),
-  deposit:money(trip.advance*people),
-  message:data.get("message")||"Fără mesaj"
+  trip:trip.name[lang],date:trip.date,name:data.get("fullName"),phone:data.get("phone"),people,
+  citizenship:citizenshipNames[data.get("citizenship")],payment:data.get("payment"),
+  total:money(trip.price*people),deposit:money(trip.advance*people),message:data.get("message")||"Fără mesaj"
  };
-
- button.disabled=true;
- button.textContent="SE TRIMITE...";
-
+ button.disabled=true;button.textContent="SE TRIMITE...";
  try{
   await emailjs.send("service_55c838n","template_alwjyte",templateParams);
-
-  feedback.textContent=
-   lang==="RO"?"Solicitarea a fost trimisă cu succes! Te vom contacta pentru confirmare.":
-   lang==="EN"?"Your request was sent successfully! We will contact you to confirm.":
-   "Запрос успешно отправлен! Мы свяжемся с вами для подтверждения.";
-
-  feedback.hidden=false;
-  form.reset();
-  updateBookingSummary();
-
+  feedback.textContent=lang==="RO"?"Solicitarea a fost trimisă cu succes! Te vom contacta pentru confirmare.":lang==="EN"?"Your request was sent successfully! We will contact you to confirm.":"Запрос успешно отправлен! Мы свяжемся с вами для подтверждения.";
+  feedback.hidden=false;form.reset();updateBookingSummary();
  }catch(error){
   console.error("EmailJS error:",error);
-
-  feedback.textContent=
-   lang==="RO"?"Nu am putut trimite solicitarea. Te rugăm să încerci din nou.":
-   lang==="EN"?"We couldn't send your request. Please try again.":
-   "Не удалось отправить запрос. Попробуйте ещё раз.";
-
+  feedback.textContent=lang==="RO"?"Nu am putut trimite solicitarea. Te rugăm să încerci din nou.":lang==="EN"?"We couldn't send your request. Please try again.":"Не удалось отправить запрос. Попробуйте ещё раз.";
   feedback.hidden=false;
-
- }finally{
-  button.disabled=false;
-  button.textContent=t().sendRequest;
- }
+ }finally{button.disabled=false;button.textContent=t().sendRequest;}
 });
 
 $("#adminToggle").addEventListener("click",async()=>{
@@ -349,7 +306,9 @@ $("#adminLoginButton").addEventListener("click",async()=>{
  if(error){$("#adminFeedback").textContent="Autentificare nereușită. Verifică datele contului.";return;}
  $("#adminFeedback").textContent="Autentificare reușită.";await checkAdminSession();
 });
-$("#adminLogout").addEventListener("click",async()=>{await sb.auth.signOut();adminSession=null;showAdminState(false);$("#adminFeedback").textContent="Ai ieșit din cont.";});
+$("#adminLogout").addEventListener("click",async()=>{
+ await sb.auth.signOut();adminSession=null;showAdminState(false);$("#adminFeedback").textContent="Ai ieșit din cont.";
+});
 $("#saveAdmin").addEventListener("click",async()=>{
  if(!adminSession||adminSession.user.email!==ADMIN_EMAIL){$("#adminFeedback").textContent="Autentifică-te pentru a salva.";return;}
  const next={trip_id:"bucovina",confirmed:Math.max(0,Number($("#adminConfirmed").value)||0),capacity:Math.max(1,Number($("#adminCapacity").value)||1),price:Math.max(0,Number($("#adminPrice").value)||0),advance:Math.max(0,Number($("#adminAdvance").value)||0),updated_at:new Date().toISOString()};
@@ -357,9 +316,12 @@ $("#saveAdmin").addEventListener("click",async()=>{
  if(error){console.error(error);$("#adminFeedback").textContent="Salvarea a eșuat. Verifică configurarea bazei de date.";return;}
  adminData={confirmed:next.confirmed,capacity:next.capacity,price:next.price,advance:next.advance};
  const trip=trips.find(x=>x.id==="bucovina");trip.price=next.price;trip.advance=next.advance;
- $("#adminFeedback").textContent="Modificările au fost salvate permanent.";renderCards();if(!$("#detailPage").hidden)renderDetail();
+ $("#adminFeedback").textContent="Modificările au fost salvate permanent.";
+ renderCards();if(!$("#detailPage").hidden)renderDetail();
 });
-sb.auth.onAuthStateChange((_event,session)=>{adminSession=session;showAdminState(!!session&&session.user.email===ADMIN_EMAIL);});
+sb.auth.onAuthStateChange((_event,session)=>{
+ adminSession=session;showAdminState(!!session&&session.user.email===ADMIN_EMAIL);
+});
 
 buildMonthOptions();
 setLanguage("RO");
